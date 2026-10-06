@@ -605,25 +605,42 @@ function Home() {
       <UpcomingDepartures />
       <GuestReviews />
 
-      {/* ============ CTA ============ */}
-      <section className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 sm:py-28">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-ink p-8 text-center text-hero-foreground shadow-deep sm:p-14 md:p-20">
-            <div className="absolute inset-0 mandala-bg opacity-25" />
-            <div className="absolute inset-x-0 top-0 h-px shimmer" />
-            <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-saffron/25 blur-3xl" />
-            <div className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full bg-primary/40 blur-3xl" />
-            <div className="relative mx-auto max-w-3xl">
-              <div className="eyebrow text-saffron">Begin your journey</div>
-              <h2 className="mt-3 font-display text-5xl font-extrabold leading-[0.92] sm:text-7xl">Build the trip, <em className="not-italic text-gradient-gold">live it slowly</em>.</h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-hero-foreground/72 sm:text-lg">Use the planning assistant, browse premium routes, or open the travel desk to create and update inquiries.</p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <Link to="/plan" className="inline-flex items-center gap-2 rounded-xl bg-gradient-gold px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:shadow-gold"><Sparkles className="h-4 w-4" /> Plan with AI</Link>
-                <Link to="/tours" className="inline-flex items-center gap-2 rounded-xl border border-saffron px-7 py-4 text-sm font-semibold text-saffron transition hover:bg-saffron hover:text-primary-foreground">Browse tours</Link>
+      {/* ============ 10. FINAL CTA ============ */}
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        {/* Full-width bright photo with soft light gradient behind text */}
+        <div className="absolute inset-0">
+          <img
+            src={hero}
+            alt="Monastery at golden hour"
+            className="h-full w-full object-cover"
+          />
+          {/* Soft daylight gradient only behind the text */}
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-white/85 to-white/60" />
+        </div>
+
+        <div className="relative site-container text-center">
+          <Reveal>
+            <div className="mx-auto max-w-2xl">
+              <span className="eyebrow eyebrow-line">Begin your journey</span>
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#14201B] leading-tight">
+                Build the trip, <em>live it slowly</em>.
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg text-[#5B6660] leading-relaxed font-light">
+                Use the planning assistant, browse premium routes, or open the travel desk to create and update inquiries.
+              </p>
+
+              <div className="mt-9 flex flex-wrap justify-center items-center gap-4">
+                <Link to="/plan" className="btn-pill-primary">
+                  <Sparkles className="w-4 h-4 text-[#B98B3C]" />
+                  <span>Plan with AI</span>
+                </Link>
+                <Link to="/tours" className="btn-pill-secondary">
+                  <span>Browse tours</span>
+                </Link>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </>
   );
