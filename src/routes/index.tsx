@@ -295,36 +295,81 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ MAGAZINE — FEATURED STORY ============ */}
-      <section className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mb-12 grid items-end gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-          <div>
-            <div className="eyebrow text-saffron">Featured packages</div>
-            <h2 className="mt-3 font-display text-5xl font-extrabold leading-[0.92] sm:text-7xl">
-              Premium tours, <em className="not-italic text-gradient-gold">picked by hand</em>.
-            </h2>
-          </div>
-          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Every card opens the full package — day-by-day itinerary, official brochure, inclusions, exclusions and a direct booking request. All itineraries are built and operated by our own Thimphu team.
-          </p>
-        </div>
-
-        <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {stats.map((s) => (
-            <div key={s.l} className="rounded-2xl border border-border bg-card p-5 shadow-card">
-              <div className="font-display text-4xl font-extrabold text-gradient-gold sm:text-5xl">{s.n}</div>
-              <div className="mt-2 eyebrow text-muted-foreground">{s.l}</div>
+      {/* ============ 4. FEATURED PACKAGES ============ */}
+      <section className="section-padding bg-white">
+        <div className="site-container">
+          {/* Header */}
+          <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="eyebrow eyebrow-line">Featured packages</span>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#14201B] leading-tight">
+                Premium tours, <em>picked by hand</em>.
+              </h2>
             </div>
-          ))}
-        </div>
+            <div className="lg:col-span-5">
+              <p className="text-base sm:text-lg text-[#5B6660] leading-relaxed font-light">
+                Every card opens the full package — day-by-day itinerary, official brochure, inclusions, exclusions and a direct booking request. All itineraries are built and operated by our own Thimphu team.
+              </p>
+            </div>
+          </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {tours.slice(0, 6).map((t, i) => <Reveal key={t.slug} delay={i * 0.04}><TourCard tour={t} idx={i} /></Reveal>)}
-        </div>
-        <div className="mt-12 text-center">
-          <Link to="/tours" className="inline-flex items-center gap-2 rounded-xl bg-primary px-7 py-4 text-sm font-semibold text-primary-foreground transition hover:shadow-gold">
-            View all tours <ArrowRight className="h-4 w-4" />
-          </Link>
+          {/* Stats strip (4 columns, big numerals, thin dividers) */}
+          <div className="mb-14 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(20,32,27,0.10)] border-y border-[rgba(20,32,27,0.10)] py-8">
+            <div className="px-6 py-4 text-center sm:text-left">
+              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">28</div>
+              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Curated packages</div>
+            </div>
+            <div className="px-6 py-4 text-center sm:text-left">
+              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">15</div>
+              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Travel styles</div>
+            </div>
+            <div className="px-6 py-4 text-center sm:text-left">
+              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">8</div>
+              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Valleys &amp; regions</div>
+            </div>
+            <div className="px-6 py-4 text-center sm:text-left">
+              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">24/7</div>
+              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Trip support</div>
+            </div>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div className="mb-10 flex items-center gap-2 overflow-x-auto pb-3 scrollbar-hide">
+            {categories.map((c, i) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setActiveCat(i)}
+                className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
+                  activeCat === i
+                    ? "bg-[#1E3B33] text-white"
+                    : "bg-[#FAF8F3] text-[#5B6660] border border-[rgba(20,32,27,0.08)] hover:border-[#B98B3C] hover:text-[#14201B]"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
+          {/* 3-column Grid (Desktop) / 1 mobile */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {tours
+              .filter((t) => activeCat === 0 || t.category === categories[activeCat])
+              .slice(0, 6)
+              .map((t, i) => (
+                <Reveal key={t.slug} delay={i * 0.05}>
+                  <TourCard tour={t} idx={i} />
+                </Reveal>
+              ))}
+          </div>
+
+          {/* Centered Button: View all tours */}
+          <div className="mt-14 text-center">
+            <Link to="/tours" className="btn-pill-primary">
+              <span>View all tours</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
