@@ -16,6 +16,7 @@ import { CurrencyProvider } from "@/lib/currency";
 import { Toaster } from "@/components/ui/sonner";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { AiAssistant } from "@/components/AiAssistant";
+import { MobileStickyBar } from "@/components/MobileStickyBar";
 
 import appCss from "../styles.css?url";
 
@@ -163,6 +164,7 @@ function RootComponent() {
         {/* Floating Quick Triggers */}
         <WhatsAppFab />
         <AiAssistant />
+        <MobileStickyBar />
         <Toaster position="top-right" richColors />
       </CurrencyProvider>
     </QueryClientProvider>
