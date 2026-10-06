@@ -374,33 +374,6 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ 360° PREVIEW SECTION ============ */}
-      <section className="relative overflow-hidden bg-ink py-20 text-hero-foreground sm:py-28">
-        <div className="absolute inset-0 mandala-bg opacity-20" />
-        <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-saffron/20 blur-3xl" />
-        <div className="relative mx-auto max-w-[1500px] px-4 sm:px-6">
-          <div className="mb-12 grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div>
-              <div className="eyebrow text-saffron">360° immersive preview</div>
-              <h2 className="mt-3 font-display text-5xl font-extrabold leading-[0.92] sm:text-7xl">
-                See it, <em className="not-italic text-gradient-gold">then go</em>.
-              </h2>
-            </div>
-            <p className="text-base leading-relaxed text-hero-foreground/74 sm:text-lg">
-              Drag to rotate, scroll to zoom. Preview the valleys, dzongs and monasteries on your route before you commit — our team keeps the gallery updated season by season.
-            </p>
-          </div>
-          <Reveal>
-            <PanoramaViewer panoramas={previewPanos} />
-          </Reveal>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-hero-foreground/68">
-            <span className="chip border-saffron bg-hero-foreground/8 text-saffron"><Camera className="h-3.5 w-3.5" /> Drag · Zoom · Fullscreen</span>
-            <span className="chip border-saffron bg-hero-foreground/8 text-saffron"><Compass className="h-3.5 w-3.5" /> Auto-rotate on</span>
-            <Link to="/operations" className="chip border-saffron bg-hero-foreground/8 text-saffron hover:bg-saffron hover:text-primary-foreground">Manage gallery →</Link>
-          </div>
-        </div>
-      </section>
-
       {/* ============ 5. DESTINATIONS ============ */}
       <section className="section-padding bg-white">
         <div className="site-container">
@@ -476,6 +449,54 @@ function Home() {
                   </Link>
                 </Reveal>
               ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ 6. 360° PREVIEW (LIGHT / SAND BACKGROUND) ============ */}
+      <section className="section-padding bg-[#F2EEE6] border-y border-[rgba(20,32,27,0.06)]">
+        <div className="site-container">
+          <div className="mb-12 grid items-end gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <span className="eyebrow eyebrow-line">360° immersive preview</span>
+              <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#14201B] leading-tight">
+                See it, <em>then go</em>.
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-base sm:text-lg text-[#5B6660] leading-relaxed font-light">
+                Drag to rotate, scroll to zoom. Preview the valleys, dzongs and monasteries on your route before you commit — our team keeps the gallery updated season by season.
+              </p>
+            </div>
+          </div>
+
+          <Reveal>
+            <PanoramaViewer panoramas={previewPanos} />
+          </Reveal>
+
+          {/* Hint row & staff-only manage gallery */}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#5B6660]">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="rounded-full bg-white border border-[rgba(20,32,27,0.08)] px-3.5 py-1.5 font-medium text-[#14201B]">
+                Drag to rotate
+              </span>
+              <span className="rounded-full bg-white border border-[rgba(20,32,27,0.08)] px-3.5 py-1.5 font-medium text-[#14201B]">
+                Scroll to zoom
+              </span>
+              <span className="rounded-full bg-white border border-[rgba(20,32,27,0.08)] px-3.5 py-1.5 font-medium text-[#14201B]">
+                Fullscreen available
+              </span>
+              <span className="rounded-full bg-white border border-[rgba(20,32,27,0.08)] px-3.5 py-1.5 font-medium text-[#14201B]">
+                Auto-rotate on
+              </span>
+            </div>
+
+            {/* Manage gallery (/operations) only shown to staff */}
+            <div className="text-[11px] text-[#5B6660]">
+              <Link to="/operations" className="hover:text-[#B98B3C] hover:underline">
+                Staff: Manage gallery →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

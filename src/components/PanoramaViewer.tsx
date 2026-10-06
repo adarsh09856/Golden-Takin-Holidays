@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Download, Expand, Eye, Pause, Play, RotateCcw, Share2, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, Pause, Play, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -21,7 +21,9 @@ export function PanoramaViewer({ panoramas }: { panoramas: Panorama[] }) {
     return () => clearInterval(id);
   }, [auto]);
 
-  const move = (direction: number) => setActive((current) => (current + direction + panoramas.length) % panoramas.length);
+  const move = (direction: number) =>
+    setActive((current) => (current + direction + panoramas.length) % panoramas.length);
+
   const drag = (clientX: number, clientY: number) => {
     if (startX.current === null || startY.current === null) return;
     const dx = clientX - startX.current;
@@ -32,85 +34,159 @@ export function PanoramaViewer({ panoramas }: { panoramas: Panorama[] }) {
     startY.current = clientY;
   };
 
-  const fullscreen = async () => { await viewerRef.current?.requestFullscreen?.(); };
-  const reset = () => { setAngle(50); setTilt(0); setZoom(135); };
-  const share = async () => {
-    const text = `${pano.title} — Golden Takin Holidays · 360° view`;
-    if (navigator.share) await navigator.share({ title: text, text, url: window.location.href }).catch(() => {});
-    else await navigator.clipboard.writeText(window.location.href);
-    toast.success("360° link copied to share");
+  const fullscreen = async () => {
+    await viewerRef.current?.requestFullscreen?.();
+  };
+  const reset = () => {
+    setAngle(50);
+    setTilt(0);
+    setZoom(135);
   };
 
   if (!panoramas.length) return null;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-deep">
+    <div className="overflow-hidden rounded-[24px] border border-[rgba(20,32,27,0.10)] bg-white shadow-xl">
+      {/* Panorama View Area */}
       <div
         ref={viewerRef}
-        className="perspective-1200 relative h-[460px] cursor-grab touch-pan-y overflow-hidden bg-ink text-hero-foreground active:cursor-grabbing sm:h-[560px]"
-        onMouseDown={(e) => { setAuto(false); startX.current = e.clientX; startY.current = e.clientY; }}
+        className="relative h-[480px] sm:h-[580px] cursor-grab touch-pan-y overflow-hidden bg-[#FAF8F3] active:cursor-grabbing"
+        onMouseDown={(e) => {
+          setAuto(false);
+          startX.current = e.clientX;
+          startY.current = e.clientY;
+        }}
         onMouseMove={(e) => drag(e.clientX, e.clientY)}
-        onMouseUp={() => { startX.current = null; startY.current = null; }}
-        onMouseLeave={() => { startX.current = null; startY.current = null; }}
-        onTouchStart={(e) => { setAuto(false); startX.current = e.touches[0]?.clientX ?? null; startY.current = e.touches[0]?.clientY ?? null; }}
+        onMouseUp={() => {
+          startX.current = null;
+          startY.current = null;
+        }}
+        onMouseLeave={() => {
+          startX.current = null;
+          startY.current = null;
+        }}
+        onTouchStart={(e) => {
+          setAuto(false);
+          startX.current = e.touches[0]?.clientX ?? null;
+          startY.current = e.touches[0]?.clientY ?? null;
+        }}
         onTouchMove={(e) => drag(e.touches[0]?.clientX ?? 0, e.touches[0]?.clientY ?? 0)}
-        onTouchEnd={() => { startX.current = null; startY.current = null; }}
+        onTouchEnd={() => {
+          startX.current = null;
+          startY.current = null;
+        }}
         onWheel={(e) => setZoom((c) => Math.max(110, Math.min(220, c + e.deltaY * -0.05)))}
         role="application"
         aria-label="Interactive 360 degree panorama viewer"
       >
         <div
-          className="preserve-3d absolute inset-0 transition-transform duration-150 ease-out"
+          className="absolute inset-0 transition-transform duration-150 ease-out"
           style={{ transform: `rotateX(${tilt}deg)` }}
         >
           <div
             className="absolute inset-[-4%] bg-cover bg-center"
-            style={{ backgroundImage: `url(${pano.image})`, backgroundPosition: `${angle}% center`, backgroundSize: `${zoom}%` }}
+            style={{
+              backgroundImage: `url(${pano.image})`,
+              backgroundPosition: `${angle}% center`,
+              backgroundSize: `${zoom}%`,
+            }}
           />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/40" />
-        <div className="pointer-events-none absolute inset-0 mandala-bg opacity-25" />
 
-        <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-          <span className="chip bg-card/90 text-foreground">360° interactive</span>
-          <span className="chip bg-card/90 text-foreground"><Eye className="h-3.5 w-3.5 text-saffron" /> {pano.views ?? 1280} views</span>
+        {/* Soft daylight gradient overlay for readability (No heavy dark overlays) */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/60 to-transparent" />
+
+        {/* Top Floating Badges & Frosted Controls */}
+        <div className="absolute left-6 top-6">
+          <span className="rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#14201B] shadow-sm backdrop-blur">
+            Panorama {active + 1} / {panoramas.length}
+          </span>
         </div>
 
-        <div className="absolute right-4 top-4 flex gap-2">
-          <button onClick={() => setAuto((v) => !v)} className="grid h-10 w-10 place-items-center rounded-xl bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label={auto ? "Pause rotation" : "Play rotation"}>{auto ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}</button>
-          <button onClick={reset} className="grid h-10 w-10 place-items-center rounded-xl bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label="Reset view"><RotateCcw className="h-4 w-4" /></button>
-          <button onClick={fullscreen} className="grid h-10 w-10 place-items-center rounded-xl bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label="Fullscreen panorama"><Expand className="h-4 w-4" /></button>
-          <a href={pano.image} download className="grid h-10 w-10 place-items-center rounded-xl bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label="Download panorama"><Download className="h-4 w-4" /></a>
-          <button onClick={share} className="grid h-10 w-10 place-items-center rounded-xl bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label="Share panorama"><Share2 className="h-4 w-4" /></button>
+        <div className="absolute right-6 top-6 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setAuto((v) => !v)}
+            className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+            aria-label={auto ? "Pause rotation" : "Play rotation"}
+          >
+            {auto ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={reset}
+            className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+            aria-label="Reset orientation"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={fullscreen}
+            className="grid h-10 w-10 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+            aria-label="Fullscreen panorama"
+          >
+            <Expand className="h-4 w-4" />
+          </button>
         </div>
 
-        <button onClick={() => move(-1)} className="absolute left-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label="Previous panorama"><ChevronLeft className="h-5 w-5" /></button>
-        <button onClick={() => move(1)} className="absolute right-4 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-card/90 text-foreground backdrop-blur transition hover:text-saffron" aria-label="Next panorama"><ChevronRight className="h-5 w-5" /></button>
+        {/* Prev / Next navigation arrows */}
+        <button
+          type="button"
+          onClick={() => move(-1)}
+          className="absolute left-6 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+          aria-label="Previous panorama"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={() => move(1)}
+          className="absolute right-6 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+          aria-label="Next panorama"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
 
-        <div className="absolute inset-x-0 bottom-0 grid gap-3 p-4 sm:p-6">
-          <div className="max-w-xl rounded-2xl bg-ink/65 p-4 backdrop-blur-xl">
-            <div className="eyebrow text-saffron">Panorama {active + 1} / {panoramas.length}</div>
-            <h3 className="mt-1 text-2xl font-bold text-hero-foreground">{pano.title}</h3>
-            <p className="mt-1 text-sm text-hero-foreground/76">{pano.note ?? "Drag to rotate. Scroll to zoom. Auto-rotation on by default."}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <button onClick={() => setZoom((z) => Math.max(110, z - 12))} className="grid h-9 w-9 place-items-center rounded-lg bg-card/90 text-foreground"><ZoomOut className="h-4 w-4" /></button>
-            <div className="flex-1 rounded-full bg-hero-foreground/14">
-              <div className="h-1.5 rounded-full bg-gradient-gold" style={{ width: `${((zoom - 110) / 110) * 100}%` }} />
-            </div>
-            <button onClick={() => setZoom((z) => Math.min(220, z + 12))} className="grid h-9 w-9 place-items-center rounded-lg bg-card/90 text-foreground"><ZoomIn className="h-4 w-4" /></button>
+        {/* Caption bar */}
+        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
+          <div className="max-w-2xl rounded-2xl bg-black/35 p-5 backdrop-blur-md border border-white/10">
+            <h3 className="font-display text-2xl font-light text-white">
+              {pano.title}
+            </h3>
+            <p className="mt-1 text-sm text-white/90 font-light leading-relaxed">
+              {pano.note}
+            </p>
           </div>
         </div>
       </div>
 
-      <div className="grid gap-3 p-3 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Thumbnail Rail (Tiger's Nest at dawn, Festival courtyard, Weaver's atelier) */}
+      <div className="grid gap-3 p-4 bg-white sm:grid-cols-3 border-t border-[rgba(20,32,27,0.08)]">
         {panoramas.map((item, index) => (
-          <button key={`${item.title}-${index}`} onClick={() => setActive(index)} className={`grid grid-cols-[80px_minmax(0,1fr)] items-center gap-3 rounded-xl border p-2 text-left transition ${index === active ? "border-saffron bg-muted shadow-card" : "border-border hover:bg-muted"}`}>
-            <img src={item.image} alt={item.title} className="h-16 w-20 rounded-lg object-cover" />
-            <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold">{item.title}</span>
-              <span className="block text-xs text-muted-foreground">View {index + 1} of {panoramas.length}</span>
-            </span>
+          <button
+            key={`${item.title}-${index}`}
+            type="button"
+            onClick={() => setActive(index)}
+            className={`flex items-center gap-3.5 rounded-xl border p-2.5 text-left transition ${
+              index === active
+                ? "border-[#B98B3C] bg-[#FAF8F3] shadow-sm"
+                : "border-[rgba(20,32,27,0.08)] hover:bg-[#FAF8F3]"
+            }`}
+          >
+            <img
+              src={item.image}
+              alt={item.title}
+              className="h-14 w-20 rounded-lg object-cover"
+            />
+            <div className="min-w-0">
+              <span className="block truncate text-sm font-medium text-[#14201B]">
+                {item.title}
+              </span>
+              <span className="block text-xs text-[#5B6660]">
+                {index === active ? "Active panorama" : "Click to view"}
+              </span>
+            </div>
           </button>
         ))}
       </div>
