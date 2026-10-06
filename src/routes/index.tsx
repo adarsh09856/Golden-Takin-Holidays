@@ -501,29 +501,62 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ EXPERIENCES ============ */}
-      <section className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 sm:py-28">
-        <SectionTitle eyebrow="Signature experiences" title="Bookable Bhutan experiences" subtitle="Spiritual, cultural, active and restorative panels that connect directly to related tour planning." />
-        <div className="grid gap-6 md:grid-cols-2">
-          {experiences.map((e, i) => (
-            <Reveal key={e.title} delay={i * 0.05}>
-              <div className="group grid overflow-hidden rounded-2xl border border-border bg-card shadow-card transition hover:shadow-deep md:grid-cols-[0.9fr_1fr]">
-                <div className="relative min-h-64 overflow-hidden">
-                  <img src={e.image} alt={e.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
-                </div>
-                <div className="flex min-w-0 flex-col justify-between p-6 sm:p-7">
-                  <div>
-                    <div className="eyebrow text-cypress">Experience {String(i + 1).padStart(2, "0")}</div>
-                    <h3 className="mt-3 font-display text-4xl font-bold leading-none">{e.title}</h3>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{e.desc}</p>
+      {/* ============ 7. SIGNATURE EXPERIENCES ============ */}
+      <section className="section-padding bg-white">
+        <div className="site-container">
+          <div className="mb-14 max-w-3xl">
+            <span className="eyebrow eyebrow-line">Signature experiences</span>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#14201B] leading-tight">
+              Bookable <em>Himalayan</em> experiences
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#5B6660] leading-relaxed font-light">
+              Spiritual, cultural, active and restorative panels that connect directly to related tour planning.
+            </p>
+          </div>
+
+          {/* 2x2 grid of large 16:10 image cards with text BELOW the photo */}
+          <div className="grid gap-8 md:grid-cols-2">
+            {experiences.map((e, i) => (
+              <Reveal key={e.title} delay={i * 0.05}>
+                <div className="group premium-card flex flex-col overflow-hidden h-full">
+                  {/* 16:10 Photo */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF8F3]">
+                    <img
+                      src={e.image}
+                      alt={e.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover img-zoom"
+                    />
+                    <div className="absolute top-3.5 left-3.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#14201B] backdrop-blur shadow-sm">
+                      0{i + 1}
+                    </div>
                   </div>
-                  <Link to="/experiences" className="mt-6 inline-flex w-fit items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:shadow-gold">
-                    Discover <ArrowRight className="h-4 w-4" />
-                  </Link>
+
+                  {/* Text BELOW the photo for maximum readability */}
+                  <div className="p-6 sm:p-8 flex flex-1 flex-col justify-between">
+                    <div>
+                      <h3 className="font-display text-2xl sm:text-3xl font-light text-[#14201B] group-hover:text-[#B98B3C] transition-colors">
+                        0{i + 1} {e.title}
+                      </h3>
+                      <p className="mt-3 text-[15px] text-[#5B6660] leading-relaxed font-light">
+                        {e.desc}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-[rgba(20,32,27,0.08)] flex items-center justify-between">
+                      <Link
+                        to="/experiences"
+                        className="btn-link-arrow text-sm font-semibold text-[#1E3B33] group-hover:text-[#B98B3C]"
+                      >
+                        <span>Discover experience</span>
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
