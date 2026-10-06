@@ -1,207 +1,213 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, MapPin, MessageCircle, ShieldCheck, ExternalLink, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, MessageCircle, ShieldCheck, ExternalLink } from "lucide-react";
 import emblem from "@/assets/takin-emblem.png";
 
 export function Footer({ onOpenPromo }: { onOpenPromo?: () => void }) {
   return (
-    <footer className="relative mt-24 border-t border-border bg-slate-950 text-slate-200">
-      <div className="ornate-border absolute top-0 inset-x-0" />
-      
-      {/* Top Banner inside Footer */}
-      <div className="border-b border-border/40 bg-slate-900/60 py-6">
-        <div className="mx-auto max-w-[1500px] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gold/15 border border-gold/40 text-gold">
-              <ShieldCheck className="w-5 h-5" />
-            </span>
-            <div>
-              <div className="font-display text-sm sm:text-base font-bold text-white">Department of Tourism (DoT) Licensed DMC</div>
-              <div className="text-xs text-slate-400">Headquartered in Thimphu, Kingdom of Bhutan · License & TCB Verified</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            {onOpenPromo && (
-              <button
-                onClick={onOpenPromo}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-gold text-slate-950 text-xs font-bold shadow hover:bg-gold/90 transition"
-              >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>UK Promo Code: <span className="font-mono">WSUKSU26</span></span>
-              </button>
-            )}
-            <a
-              href="https://www.takinmart.bt"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border text-xs text-slate-300 hover:text-white hover:border-gold transition"
-            >
-              <span>TakinMart Store</span>
-              <ExternalLink className="w-3 h-3 text-gold" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Grid */}
-      <div className="mx-auto grid max-w-[1500px] gap-10 px-4 py-14 sm:px-6 sm:py-18 md:grid-cols-2 lg:grid-cols-5">
-        {/* Brand Column */}
-        <div className="lg:col-span-2">
-          <div className="flex items-center gap-3 mb-4">
-            <img src={emblem} alt="Golden Takin Holidays" className="w-12 h-12 object-contain rounded-xl border border-gold/30 bg-cream p-1" />
-            <div>
-              <div className="font-display text-xl font-bold text-white">
-                <span className="text-gold">Golden</span> Takin Holidays
+    <footer className="relative bg-[#1E3B33] text-[#FAF8F3] pt-16 pb-12 border-t border-[rgba(255,255,255,0.08)]">
+      {/* 4 Clean Columns with generous spacing and 15px+ text */}
+      <div className="site-container">
+        <div className="grid gap-12 lg:grid-cols-12 pb-16 border-b border-[rgba(250,248,243,0.12)]">
+          {/* Column 1: Brand & Licensing (Span 4) */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-11 w-11 overflow-hidden rounded-xl bg-[#FAF8F3] p-1 shrink-0">
+                <img src={emblem} alt="Golden Takin Emblem" className="h-full w-full object-contain" />
               </div>
-              <div className="text-[10px] uppercase tracking-[0.2em] text-slate-400">Journeys That Stay With You</div>
+              <div>
+                <div className="font-display text-xl font-normal text-white">
+                  Golden Takin Holidays
+                </div>
+                <div className="text-[11px] tracking-[0.16em] uppercase text-[#B98B3C]">
+                  Journeys That Stay With You
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[15px] text-[#FAF8F3]/80 leading-relaxed font-light">
+              Kingdom of Bhutan's licensed premier inbound operator crafting tailor-made cultural tours, academic field studies, corporate MICE retreats, romantic honeymoon escapes, and cross-border Himalayan circuits across Bhutan, Nepal, Tibet, and India (NE).
+            </p>
+
+            <div className="space-y-2 text-sm text-[#FAF8F3]/85 pt-2">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#B98B3C] shrink-0 mt-1" />
+                <span>Norzin Lam, Post Box 1024, Thimphu, Kingdom of Bhutan</span>
+              </div>
+              <div className="flex items-center gap-2 pt-1 text-xs">
+                <span className="text-[#B98B3C] font-semibold">Web:</span>
+                <a href="https://www.goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  www.goldentakinholidays.bt
+                </a>
+                <span>·</span>
+                <a href="https://www.takinmart.bt" target="_blank" rel="noreferrer" className="hover:text-[#B98B3C] underline">
+                  www.takinmart.bt
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 text-xs font-medium text-white border border-white/10">
+                <ShieldCheck className="w-4 h-4 text-[#B98B3C]" />
+                <span>Department of Tourism (DoT) Licensed DMC · License &amp; TCB Verified</span>
+              </div>
             </div>
           </div>
-          <p className="text-sm text-slate-400 leading-relaxed mb-6 max-w-md">
-            Kingdom of Bhutan's licensed premier inbound operator crafting tailor-made cultural tours, academic field studies, corporate MICE retreats, romantic honeymoon escapes, and cross-border Himalayan circuits across Bhutan, Nepal, Tibet, and India (NE).
-          </p>
 
-          <div className="space-y-2 text-xs text-slate-400">
-            <div className="flex items-center gap-2 text-slate-300">
-              <MapPin className="w-4 h-4 text-gold shrink-0" />
-              <span>Norzin Lam, Post Box 1024, Thimphu, Kingdom of Bhutan</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-gold font-mono font-bold">Web:</span>
-              <a href="https://www.goldentakinholidays.bt" className="hover:text-gold transition">www.goldentakinholidays.bt</a>
-              <span>·</span>
-              <a href="https://www.takinmart.bt" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition">www.takinmart.bt</a>
-            </div>
+          {/* Column 2: Global Contact Desks (Span 3) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="eyebrow text-[#B98B3C]">Global Contact Desks</h4>
+            <ul className="space-y-4 text-[15px]">
+              <li>
+                <div className="text-xs uppercase tracking-wider text-[#FAF8F3]/60 font-medium">Bhutan Head Office</div>
+                <a href="tel:+97517970050" className="flex items-center gap-2 text-white hover:text-[#B98B3C] transition mt-0.5">
+                  <span>🇧🇹</span>
+                  <span>+975-1797-0050</span>
+                </a>
+              </li>
+
+              <li>
+                <div className="text-xs uppercase tracking-wider text-[#FAF8F3]/60 font-medium">24/7 Official WhatsApp</div>
+                <a
+                  href="https://wa.me/918514889385"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition mt-0.5 font-medium"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>+91-8514889385</span>
+                </a>
+              </li>
+
+              <li>
+                <div className="text-xs uppercase tracking-wider text-[#FAF8F3]/60 font-medium">Australia Support Desk</div>
+                <a href="tel:+61404343370" className="flex items-center gap-2 text-white hover:text-[#B98B3C] transition mt-0.5">
+                  <span>🇦🇺</span>
+                  <span>+61-404-343-370</span>
+                </a>
+              </li>
+
+              <li>
+                <div className="text-xs uppercase tracking-wider text-[#FAF8F3]/60 font-medium">United Kingdom Desk</div>
+                <a href="tel:+447586203728" className="flex items-center gap-2 text-white hover:text-[#B98B3C] transition mt-0.5">
+                  <span>🇬🇧</span>
+                  <span>+44-7586203728</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 3: Official Departments (Span 2) */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="eyebrow text-[#B98B3C]">Official Departments</h4>
+            <ul className="space-y-3 text-[14px] text-[#FAF8F3]/85">
+              <li>
+                <div className="text-xs text-[#FAF8F3]/60">Inquiries &amp; Planning</div>
+                <a href="mailto:info@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  info@goldentakinholidays.bt
+                </a>
+              </li>
+              <li>
+                <div className="text-xs text-[#FAF8F3]/60">Operations &amp; Fleet</div>
+                <a href="mailto:office@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  office@goldentakinholidays.bt
+                </a>
+              </li>
+              <li>
+                <div className="text-xs text-[#FAF8F3]/60">B2B Partners &amp; DMAs</div>
+                <a href="mailto:bdm@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  bdm@goldentakinholidays.bt
+                </a>
+              </li>
+              <li>
+                <div className="text-xs text-[#FAF8F3]/60">24/7 Guest Assistance</div>
+                <a href="mailto:support@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  support@goldentakinholidays.bt
+                </a>
+              </li>
+              <li>
+                <div className="text-xs text-[#FAF8F3]/60">General Manager</div>
+                <a href="mailto:gm@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  gm@goldentakinholidays.bt
+                </a>
+              </li>
+              <li>
+                <div className="text-xs text-[#FAF8F3]/60">Executive Leadership</div>
+                <a href="mailto:ceo@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
+                  ceo@goldentakinholidays.bt
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 4: Destinations & Trade (Span 3) */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="eyebrow text-[#B98B3C]">Destinations &amp; Trade</h4>
+            <ul className="space-y-2.5 text-[15px] text-[#FAF8F3]/85">
+              <li>
+                <Link to="/tours" className="hover:text-[#B98B3C] transition">
+                  All 28 Tour Packages
+                </Link>
+              </li>
+              <li>
+                <Link to="/guidebook" className="hover:text-[#B98B3C] transition">
+                  20-Chapter Bhutan Guidebook
+                </Link>
+              </li>
+              <li>
+                <Link to="/b2b-portal" className="hover:text-[#B98B3C] transition">
+                  B2B Partner DMA Portal
+                </Link>
+              </li>
+              <li>
+                <Link to="/kyc" className="hover:text-[#B98B3C] transition">
+                  Mandatory Guest KYC &amp; Permits
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-[#B98B3C] transition">
+                  Terms &amp; Immigration Rules
+                </Link>
+              </li>
+              <li>
+                <Link to="/cancellation" className="hover:text-[#B98B3C] transition">
+                  Cancellation &amp; Refunds
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="hover:text-[#B98B3C] transition">
+                  Data Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/store" className="hover:text-[#B98B3C] transition flex items-center gap-1.5">
+                  <span>Bhutan Craft Store (TakinMart)</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-[#B98B3C]" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/faq" className="hover:text-[#B98B3C] transition">
+                  Traveler FAQ &amp; SDF Rates
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Global Contact Desks Column */}
-        <div>
-          <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-gold font-bold">Global Contact Desks</h4>
-          <ul className="space-y-3 text-xs text-slate-300">
-            <li>
-              <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Bhutan Head Office</div>
-              <a href="tel:+97517970050" className="flex items-center gap-1.5 hover:text-gold transition mt-0.5">
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span className="font-medium">+975-1797-0050</span>
-              </a>
-            </li>
-
-            <li>
-              <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">24/7 Official WhatsApp</div>
-              <a
-                href="https://wa.me/918514889385"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition mt-0.5"
-              >
-                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                <span className="font-medium">+91-8514889385</span>
-              </a>
-            </li>
-
-            <li>
-              <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Australia Support Desk</div>
-              <a href="tel:+61404343370" className="flex items-center gap-1.5 hover:text-gold transition mt-0.5">
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>+61-404-343-370</span>
-              </a>
-            </li>
-
-            <li>
-              <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">United Kingdom Desk</div>
-              <a href="tel:+447586203728" className="flex items-center gap-1.5 hover:text-gold transition mt-0.5">
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>+44-7586203728</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Official 6 Inboxes Column */}
-        <div>
-          <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-gold font-bold">Official Departments</h4>
-          <ul className="space-y-2 text-xs text-slate-300">
-            <li>
-              <a href="mailto:info@goldentakinholidays.bt" className="flex items-center gap-1.5 hover:text-gold transition">
-                <Mail className="w-3 h-3 text-gold/70" />
-                <span>info@goldentakinholidays.bt</span>
-              </a>
-              <div className="text-[9px] text-slate-500 pl-4.5">Inquiries & Planning</div>
-            </li>
-
-            <li>
-              <a href="mailto:office@goldentakinholidays.bt" className="flex items-center gap-1.5 hover:text-gold transition">
-                <Mail className="w-3 h-3 text-gold/70" />
-                <span>office@goldentakinholidays.bt</span>
-              </a>
-              <div className="text-[9px] text-slate-500 pl-4.5">Operations & Fleet</div>
-            </li>
-
-            <li>
-              <a href="mailto:bdm@goldentakinholidays.bt" className="flex items-center gap-1.5 hover:text-gold transition">
-                <Mail className="w-3 h-3 text-gold/70" />
-                <span>bdm@goldentakinholidays.bt</span>
-              </a>
-              <div className="text-[9px] text-slate-500 pl-4.5">B2B Partners & DMAs</div>
-            </li>
-
-            <li>
-              <a href="mailto:support@goldentakinholidays.bt" className="flex items-center gap-1.5 hover:text-gold transition">
-                <Mail className="w-3 h-3 text-gold/70" />
-                <span>support@goldentakinholidays.bt</span>
-              </a>
-              <div className="text-[9px] text-slate-500 pl-4.5">24/7 Guest Assistance</div>
-            </li>
-
-            <li>
-              <a href="mailto:gm@goldentakinholidays.bt" className="flex items-center gap-1.5 hover:text-gold transition">
-                <Mail className="w-3 h-3 text-gold/70" />
-                <span>gm@goldentakinholidays.bt</span>
-              </a>
-              <div className="text-[9px] text-slate-500 pl-4.5">General Manager</div>
-            </li>
-
-            <li>
-              <a href="mailto:ceo@goldentakinholidays.bt" className="flex items-center gap-1.5 hover:text-gold transition">
-                <Mail className="w-3 h-3 text-gold/70" />
-                <span>ceo@goldentakinholidays.bt</span>
-              </a>
-              <div className="text-[9px] text-slate-500 pl-4.5">Executive Leadership</div>
-            </li>
-          </ul>
-        </div>
-
-        {/* Explore & Compliance Links */}
-        <div>
-          <h4 className="mb-4 text-xs uppercase tracking-[0.2em] text-gold font-bold">Destinations & Trade</h4>
-          <ul className="space-y-2 text-xs text-slate-400">
-            <li><Link to="/tours" className="hover:text-gold transition">All 28 Tour Packages</Link></li>
-            <li><Link to="/guidebook" className="text-gold hover:underline transition font-semibold">20-Chapter Bhutan Guidebook</Link></li>
-            <li><Link to="/b2b-portal" className="text-gold hover:underline transition font-semibold">B2B Partner DMA Portal</Link></li>
-            <li><Link to="/kyc" className="text-gold hover:underline transition font-semibold">Mandatory Guest KYC & Permits</Link></li>
-            <li><Link to="/terms" className="hover:text-gold transition">Terms & Immigration Rules</Link></li>
-            <li><Link to="/cancellation" className="hover:text-gold transition">Cancellation & Refunds</Link></li>
-            <li><Link to="/privacy" className="hover:text-gold transition">Data Privacy Policy</Link></li>
-            <li><Link to="/store" className="hover:text-gold transition">Bhutan Craft Store</Link></li>
-            <li><Link to="/faq" className="hover:text-gold transition">Traveler FAQ & SDF Rates</Link></li>
-          </ul>
-        </div>
-      </div>
-
-      {/* Bottom Copyright & Legal Links */}
-      <div className="border-t border-border/40 py-6 text-center text-xs text-slate-400">
-        <div className="mx-auto max-w-[1500px] px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div>© 2026 Golden Takin Holidays. Kingdom of Bhutan · All rights reserved.</div>
-          <div className="flex flex-wrap items-center gap-4 text-slate-400 text-xs">
-            <Link to="/guidebook" className="hover:text-gold transition">Guidebook</Link>
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF8F3]/70">
+          <div>
+            © 2026 Golden Takin Holidays. Kingdom of Bhutan · All rights reserved.
+          </div>
+          <div className="flex flex-wrap items-center gap-4 text-xs">
+            <Link to="/guidebook" className="hover:text-[#B98B3C] transition">Guidebook</Link>
             <span>·</span>
-            <Link to="/terms" className="hover:text-gold transition">Terms</Link>
+            <Link to="/terms" className="hover:text-[#B98B3C] transition">Terms</Link>
             <span>·</span>
-            <Link to="/cancellation" className="hover:text-gold transition">Cancellation</Link>
+            <Link to="/cancellation" className="hover:text-[#B98B3C] transition">Cancellation</Link>
             <span>·</span>
-            <Link to="/privacy" className="hover:text-gold transition">Privacy</Link>
+            <Link to="/privacy" className="hover:text-[#B98B3C] transition">Privacy</Link>
             <span>·</span>
-            <Link to="/kyc" className="hover:text-gold transition">KYC Intake</Link>
+            <Link to="/kyc" className="hover:text-[#B98B3C] transition">KYC Intake</Link>
           </div>
         </div>
       </div>
