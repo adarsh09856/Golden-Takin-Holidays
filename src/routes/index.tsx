@@ -560,26 +560,43 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ HOW IT WORKS ============ */}
-      <section className="bg-cream py-20 sm:py-24">
-        <div className="mx-auto max-w-[1500px] px-4 sm:px-6">
-          <div className="mb-10 grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_auto]">
-            <div>
-              <div className="eyebrow text-saffron">How we work</div>
-              <h2 className="mt-3 font-display text-5xl font-extrabold leading-[0.92] sm:text-6xl">From enquiry to <em className="not-italic text-gradient-gold">arrival</em>.</h2>
+      {/* ============ 8. HOW WE WORK (Sand Background, Sticky Left, Timeline Right) ============ */}
+      <section className="section-padding bg-[#F2EEE6] border-y border-[rgba(20,32,27,0.06)]">
+        <div className="site-container">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Left Column (Sticky on desktop) */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <span className="eyebrow eyebrow-line">How we work</span>
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl font-light text-[#14201B] leading-tight">
+                From enquiry to <em>arrival</em>.
+              </h2>
+              <div className="mt-8">
+                <Link to="/contact" className="btn-pill-primary">
+                  <span>Talk to our team</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
-            <Link to="/contact" className="hidden items-center gap-2 rounded-xl border border-primary px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground lg:inline-flex">Talk to our team <ArrowRight className="h-4 w-4" /></Link>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((p, i) => (
-              <Reveal key={p.step} delay={i * 0.06}>
-                <article className="hover-lift grid h-full gap-4 rounded-2xl border border-border bg-card p-6 shadow-card">
-                  <div className="font-display text-4xl font-extrabold text-gradient-gold">{p.step}</div>
-                  <h3 className="font-display text-2xl font-bold leading-tight">{p.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-                </article>
-              </Reveal>
-            ))}
+
+            {/* Right Column: 4 steps in a vertical timeline with a thin gold line and numbered circles 01-04 */}
+            <div className="lg:col-span-7 relative pl-8 sm:pl-10 space-y-12 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-px before:bg-[rgba(185,139,60,0.35)]">
+              {process.map((p) => (
+                <div key={p.step} className="relative">
+                  {/* Numbered circle */}
+                  <div className="absolute -left-8 sm:-left-10 top-0 grid h-6 w-6 sm:h-8 sm:w-8 place-items-center rounded-full bg-white border border-[#B98B3C] text-[11px] sm:text-xs font-semibold text-[#14201B] shadow-sm">
+                    {p.step}
+                  </div>
+                  <div>
+                    <h3 className="font-display text-2xl font-light text-[#14201B]">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2 text-[15px] sm:text-base text-[#5B6660] leading-relaxed font-light">
+                      {p.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
