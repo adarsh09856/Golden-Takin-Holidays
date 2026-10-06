@@ -1,27 +1,37 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, Sparkles, UserRound, X, ShoppingBag, ChevronDown, Compass, BookOpen, ShieldCheck, HelpCircle } from "lucide-react";
+import {
+  Globe,
+  Phone,
+  MessageCircle,
+  Menu,
+  X,
+  ChevronDown,
+  ArrowRight,
+  ExternalLink,
+} from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import emblem from "@/assets/takin-emblem.png";
 import { CurrencySelector } from "@/components/CurrencySelector";
-
-const primaryNav = [
-  { to: "/tours", label: "Tours & Journeys" },
-  { to: "/destinations", label: "Destinations" },
-  { to: "/experiences", label: "Experiences" },
-  { to: "/guidebook", label: "Travel Guide" },
-  { to: "/store", label: "TakinMart Store", isStore: true },
-  { to: "/contact", label: "Contact" },
-];
+import { categories, destinations } from "@/lib/data";
 
 export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
   const { location } = useRouterState();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [portalOpen, setPortalOpen] = useState(false);
-  const portalRef = useRef<HTMLDivElement>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Mega-menu and popover states
+  const [toursMenuOpen, setToursMenuOpen] = useState(false);
+  const [destMenuOpen, setDestMenuOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+
+  const toursRef = useRef<HTMLDivElement>(null);
+  const destRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 30);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -29,123 +39,293 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (portalRef.current && !portalRef.current.contains(e.target as Node)) {
-        setPortalOpen(false);
+      if (toursRef.current && !toursRef.current.contains(e.target as Node)) {
+        setToursMenuOpen(false);
+      }
+      if (destRef.current && !destRef.current.contains(e.target as Node)) {
+        setDestMenuOpen(false);
+      }
+      if (contactRef.current && !contactRef.current.contains(e.target as Node)) {
+        setContactOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Close menus on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setToursMenuOpen(false);
+    setDestMenuOpen(false);
+    setContactOpen(false);
+  }, [location.pathname]);
+
+  // Country groups for Destinations mega menu
+  const destinationGroups = [
+    {
+      country: "Bhutan",
+      places: [
+        { name: "Paro", desc: "Taktsang & International Gateway" },
+        { name: "Thimphu", desc: "Capital & Royal Heritage" },
+        { name: "Punakha", desc: "Subtropical Valley & Golden Dzong" },
+        { name: "Phobjikha", desc: "Glacial Valley & Crane Sanctuary" },
+      ],
+    },
+    {
+      country: "Nepal",
+      places: [
+        { name: "Kathmandu Valley", desc: "UNESCO World Heritage Square" },
+        { name: "Pokhara", desc: "Phewa Lake & Annapurna Vista" },
+      ],
+    },
+    {
+      country: "Tibet",
+      places: [
+        { name: "Lhasa & Mt. Kailash", desc: "Potala Palace & Pilgrimage Route" },
+      ],
+    },
+    {
+      country: "India (North-East)",
+      places: [
+        { name: "Sikkim & Assam", desc: "Tea Valleys & Overland Gateway" },
+      ],
+    },
+  ];
+
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled || open
-          ? "bg-background/95 py-2.5 shadow-card backdrop-blur-2xl border-b border-border/70"
-          : "bg-background/85 py-3 backdrop-blur-xl border-b border-border/30"
+      className={`fixed top-0 inset-x-0 z-50 h-[72px] transition-all duration-300 ${
+        scrolled || mobileMenuOpen
+          ? "bg-white/95 backdrop-blur-md border-b border-[rgba(20,32,27,0.10)] shadow-sm"
+          : "bg-white/90 backdrop-blur-sm border-b border-[rgba(20,32,27,0.06)]"
       }`}
     >
-      <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-4 sm:px-6">
-        {/* Brand Crest & Title */}
-        <Link to="/" className="group flex min-w-0 items-center gap-3 shrink-0">
-          <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-xl border border-gold/40 bg-cream shadow-card transition-transform duration-500 group-hover:scale-105 sm:h-12 sm:w-12">
-            <img src={emblem} alt="Golden Takin Holidays Crest" className="h-full w-full scale-[1.18] object-contain" />
-          </span>
-          <div className="min-w-0 leading-tight">
-            <div className="truncate font-display text-base font-extrabold tracking-tight text-primary sm:text-lg">
-              <span className="text-gradient-gold">Golden</span> Takin Holidays
+      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-6 sm:px-8">
+        {/* Left: Logo */}
+        <Link to="/" className="flex items-center gap-3 shrink-0 group">
+          <div className="h-10 w-10 overflow-hidden rounded-xl bg-[#FAF8F3] border border-[rgba(20,32,27,0.08)] p-1 transition-transform group-hover:scale-105">
+            <img src={emblem} alt="Golden Takin Emblem" className="h-full w-full object-contain" />
+          </div>
+          <div className="leading-tight">
+            <div className="font-display text-lg font-normal tracking-tight text-[#14201B]">
+              Golden Takin Holidays
             </div>
-            <div className="truncate text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:text-[10px]">
-              Bhutan · Nepal · Tibet · India(NE)
+            <div className="text-[10px] tracking-[0.16em] uppercase text-[#5B6660]">
+              Bhutan · Nepal · Tibet · India (NE)
             </div>
           </div>
         </Link>
 
-        {/* Streamlined Desktop Navigation Links (Clean, Spacious, Luxury) */}
-        <nav className="hidden items-center rounded-xl border border-border/70 bg-card/90 p-1 shadow-card backdrop-blur-xl lg:flex">
-          {primaryNav.map((n) => {
-            const active = location.pathname === n.to;
-            return (
-              <Link
-                key={n.to}
-                to={n.to}
-                className={`rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 ${
-                  active
-                    ? "bg-primary text-primary-foreground shadow-card font-semibold"
-                    : n.isStore
-                    ? "text-gold font-semibold hover:bg-gold/15"
-                    : "text-foreground/80 hover:bg-muted hover:text-foreground"
-                }`}
-              >
-                {n.isStore && <ShoppingBag className="w-3.5 h-3.5 text-gold" />}
-                {n.label}
-              </Link>
-            );
-          })}
-
-          {/* Traveler Hub Dropdown (Houses B2B, KYC, FAQ, Staff) */}
-          <div className="relative inline-block text-left" ref={portalRef}>
+        {/* Centre Nav (ONLY 5 Links) */}
+        <nav className="hidden lg:flex items-center gap-8 text-[15px] font-medium text-[#14201B]">
+          {/* 1. Tours & Journeys Mega Menu */}
+          <div className="relative" ref={toursRef}>
             <button
               type="button"
-              onClick={() => setPortalOpen(!portalOpen)}
-              className="rounded-lg px-3 py-1.5 text-xs sm:text-sm font-medium text-foreground/80 hover:bg-muted hover:text-foreground flex items-center gap-1 transition"
+              onClick={() => {
+                setToursMenuOpen(!toursMenuOpen);
+                setDestMenuOpen(false);
+                setContactOpen(false);
+              }}
+              className={`flex items-center gap-1.5 py-2 transition-colors hover:text-[#B98B3C] ${
+                toursMenuOpen || location.pathname.startsWith("/tours") ? "text-[#B98B3C] font-semibold" : ""
+              }`}
             >
-              <span>More</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${portalOpen ? "rotate-180" : ""}`} />
+              <span>Tours & Journeys</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${toursMenuOpen ? "rotate-180" : ""}`} />
             </button>
 
-            {portalOpen && (
-              <div className="absolute right-0 mt-2 w-56 rounded-2xl border border-border bg-card p-2 shadow-hover z-50 backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-3 py-1.5 text-[10px] uppercase font-bold tracking-wider text-muted-foreground border-b border-border/50">
-                  Traveler &amp; Trade Hub
+            {toursMenuOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[560px] rounded-2xl bg-white p-6 shadow-xl border border-[rgba(20,32,27,0.10)] z-50 animate-in fade-in duration-200">
+                <div className="flex items-center justify-between pb-3 border-b border-[rgba(20,32,27,0.08)]">
+                  <span className="eyebrow">Explore Styles</span>
+                  <Link to="/tours" className="text-xs font-semibold text-[#1E3B33] hover:text-[#B98B3C]">
+                    View all 28 packages →
+                  </Link>
                 </div>
-                <div className="py-1 space-y-0.5">
-                  <Link
-                    to="/faq"
-                    onClick={() => setPortalOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-foreground/85 hover:bg-muted hover:text-foreground transition font-medium"
-                  >
-                    <HelpCircle className="w-4 h-4 text-primary" />
-                    <div>
-                      <div className="font-semibold">FAQ &amp; Visas</div>
-                      <div className="text-[10px] text-muted-foreground">SDF rules, flight routes</div>
-                    </div>
-                  </Link>
 
-                  <Link
-                    to="/kyc"
-                    onClick={() => setPortalOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-foreground/85 hover:bg-muted hover:text-foreground transition font-medium"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-gold" />
-                    <div>
-                      <div className="font-semibold">Guest KYC Portal</div>
-                      <div className="text-[10px] text-muted-foreground">Passport upload &amp; permits</div>
-                    </div>
-                  </Link>
+                <div className="grid grid-cols-2 gap-2.5 py-4">
+                  {categories.slice(1, 11).map((cat) => (
+                    <Link
+                      key={cat}
+                      to="/tours"
+                      search={{ category: cat }}
+                      onClick={() => setToursMenuOpen(false)}
+                      className="group flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#14201B] hover:bg-[#FAF8F3] hover:text-[#B98B3C] transition"
+                    >
+                      <span className="truncate">{cat}</span>
+                      <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition group-hover:opacity-100 group-hover:translate-x-0" />
+                    </Link>
+                  ))}
+                </div>
 
+                <div className="pt-3 border-t border-[rgba(20,32,27,0.08)] flex items-center justify-between text-xs text-[#5B6660]">
+                  <span>Looking for authentic handicraft & textiles?</span>
                   <Link
-                    to="/b2b-portal"
-                    onClick={() => setPortalOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-foreground/85 hover:bg-muted hover:text-foreground transition font-medium"
+                    to="/store"
+                    onClick={() => setToursMenuOpen(false)}
+                    className="font-semibold text-[#1E3B33] hover:text-[#B98B3C] inline-flex items-center gap-1"
                   >
-                    <Compass className="w-4 h-4 text-emerald-500" />
-                    <div>
-                      <div className="font-semibold">B2B Trade Portal</div>
-                      <div className="text-[10px] text-muted-foreground">Tour operators &amp; agents</div>
-                    </div>
+                    TakinMart Store (takinmart.bt)
+                    <ExternalLink className="w-3 h-3" />
                   </Link>
+                </div>
+              </div>
+            )}
+          </div>
 
-                  <Link
-                    to="/admin"
-                    onClick={() => setPortalOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs text-foreground/85 hover:bg-muted hover:text-foreground transition font-medium"
-                  >
-                    <UserRound className="w-4 h-4 text-muted-foreground" />
-                    <div>
-                      <div className="font-semibold">Staff Console</div>
-                      <div className="text-[10px] text-muted-foreground">Operations desk</div>
+          {/* 2. Destinations Mega Menu */}
+          <div className="relative" ref={destRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setDestMenuOpen(!destMenuOpen);
+                setToursMenuOpen(false);
+                setContactOpen(false);
+              }}
+              className={`flex items-center gap-1.5 py-2 transition-colors hover:text-[#B98B3C] ${
+                destMenuOpen || location.pathname.startsWith("/destinations") ? "text-[#B98B3C] font-semibold" : ""
+              }`}
+            >
+              <span>Destinations</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${destMenuOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {destMenuOpen && (
+              <div className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[640px] rounded-2xl bg-white p-6 shadow-xl border border-[rgba(20,32,27,0.10)] z-50 animate-in fade-in duration-200">
+                <div className="flex items-center justify-between pb-3 border-b border-[rgba(20,32,27,0.08)]">
+                  <span className="eyebrow">Himalayan Regions</span>
+                  <Link to="/destinations" className="text-xs font-semibold text-[#1E3B33] hover:text-[#B98B3C]">
+                    Destinations Overview →
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-2 gap-5 py-4">
+                  {destinationGroups.map((group) => (
+                    <div key={group.country} className="space-y-1.5">
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#B98B3C]">
+                        {group.country}
+                      </div>
+                      <div className="space-y-1">
+                        {group.places.map((place) => (
+                          <Link
+                            key={place.name}
+                            to="/destinations"
+                            onClick={() => setDestMenuOpen(false)}
+                            className="block rounded-lg p-1.5 hover:bg-[#FAF8F3] transition"
+                          >
+                            <div className="text-sm font-medium text-[#14201B]">{place.name}</div>
+                            <div className="text-[11px] text-[#5B6660]">{place.desc}</div>
+                          </Link>
+                        ))}
+                      </div>
                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* 3. Experiences */}
+          <Link
+            to="/experiences"
+            className={`transition-colors hover:text-[#B98B3C] ${
+              location.pathname === "/experiences" ? "text-[#B98B3C] font-semibold" : ""
+            }`}
+          >
+            Experiences
+          </Link>
+
+          {/* 4. Travel Guide */}
+          <Link
+            to="/guidebook"
+            className={`transition-colors hover:text-[#B98B3C] ${
+              location.pathname === "/guidebook" ? "text-[#B98B3C] font-semibold" : ""
+            }`}
+          >
+            Travel Guide
+          </Link>
+
+          {/* 5. Contact (Popover grouped by region) */}
+          <div className="relative" ref={contactRef}>
+            <button
+              type="button"
+              onClick={() => {
+                setContactOpen(!contactOpen);
+                setToursMenuOpen(false);
+                setDestMenuOpen(false);
+              }}
+              className={`flex items-center gap-1.5 py-2 transition-colors hover:text-[#B98B3C] ${
+                contactOpen || location.pathname === "/contact" ? "text-[#B98B3C] font-semibold" : ""
+              }`}
+            >
+              <span>Contact</span>
+              <ChevronDown className={`w-3.5 h-3.5 transition-transform ${contactOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {contactOpen && (
+              <div className="absolute right-0 top-full mt-3 w-80 rounded-2xl bg-white p-5 shadow-xl border border-[rgba(20,32,27,0.10)] z-50 animate-in fade-in duration-200">
+                <div className="pb-3 border-b border-[rgba(20,32,27,0.08)] flex items-center justify-between">
+                  <span className="eyebrow">Direct Regional Desks</span>
+                  <Link to="/contact" className="text-[11px] font-semibold text-[#1E3B33] hover:text-[#B98B3C]">
+                    Full Directory →
+                  </Link>
+                </div>
+
+                <div className="space-y-3 py-3 text-xs">
+                  <div className="flex items-start gap-2.5">
+                    <span className="text-base leading-none">🇧🇹</span>
+                    <div>
+                      <div className="font-semibold text-[#14201B]">Bhutan Head Office</div>
+                      <a href="tel:+97517970050" className="text-[#5B6660] hover:text-[#B98B3C]">
+                        +975-1797-0050
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <div>
+                      <div className="font-semibold text-[#14201B]">24/7 Official WhatsApp</div>
+                      <a
+                        href="https://wa.me/918514889385"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-emerald-700 font-medium hover:underline"
+                      >
+                        +91-8514889385
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <span className="text-base leading-none">🇦🇺</span>
+                    <div>
+                      <div className="font-semibold text-[#14201B]">Australia Desk</div>
+                      <a href="tel:+61404343370" className="text-[#5B6660] hover:text-[#B98B3C]">
+                        +61-404-343-370
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
+                    <span className="text-base leading-none">🇬🇧</span>
+                    <div>
+                      <div className="font-semibold text-[#14201B]">United Kingdom Desk</div>
+                      <a href="tel:+447586203728" className="text-[#5B6660] hover:text-[#B98B3C]">
+                        +44-7586203728
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-[rgba(20,32,27,0.08)]">
+                  <Link
+                    to="/contact"
+                    className="block text-center rounded-xl bg-[#FAF8F3] py-2 text-xs font-semibold text-[#1E3B33] hover:bg-[#F2EEE6] transition"
+                  >
+                    Send an enquiry &rarr;
                   </Link>
                 </div>
               </div>
@@ -153,65 +333,117 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
           </div>
         </nav>
 
-        {/* Action Controls & Multi-Currency Switcher */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          {/* Multi-Currency Dropdown */}
+        {/* Right Nav (International elements & Plan Tour pill) */}
+        <div className="hidden lg:flex items-center gap-4">
+          {/* Language Indicator */}
+          <div className="flex items-center gap-1.5 text-xs text-[#5B6660] border border-[rgba(20,32,27,0.12)] rounded-full px-3 py-1.5">
+            <Globe className="w-3.5 h-3.5 text-[#B98B3C]" />
+            <span className="font-medium">EN</span>
+          </div>
+
+          {/* Currency Selector */}
           <CurrencySelector compact />
 
-          {/* Luxury CTA Button */}
-          <Link
-            to="/plan"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-gold px-4 py-2 text-xs sm:text-sm font-bold text-primary-foreground shadow-soft transition-all hover:shadow-gold hover:scale-[1.02]"
-          >
-            <Sparkles className="w-3.5 h-3.5" /> Plan Tour
+          {/* Plan Tour pill button */}
+          <Link to="/plan" className="btn-pill-primary">
+            Plan Tour
           </Link>
+        </div>
 
-          {/* Mobile Menu Toggle */}
+        {/* Mobile: Logo + Plan Tour pill + Hamburger */}
+        <div className="flex items-center gap-2.5 lg:hidden">
+          <Link to="/plan" className="btn-pill-primary text-xs py-2 px-3.5">
+            Plan Tour
+          </Link>
           <button
-            onClick={() => setOpen(!open)}
-            className="grid h-9 w-9 place-items-center rounded-xl border border-border bg-card/90 text-foreground lg:hidden"
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
+            className="p-2 text-[#14201B] hover:text-[#B98B3C]"
           >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {open && (
-        <div className="mx-4 mt-2 grid gap-1.5 rounded-2xl border border-border bg-card p-5 shadow-hover lg:hidden max-h-[82vh] overflow-y-auto">
-          <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground px-2">Main Journeys</div>
-          {primaryNav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              onClick={() => setOpen(false)}
-              className={`rounded-xl px-3 py-2.5 text-sm font-medium flex items-center justify-between ${
-                n.isStore ? "bg-gold/10 text-gold font-bold" : "text-foreground/85 hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              <span>{n.label}</span>
-              {n.isStore && <ShoppingBag className="w-4 h-4" />}
-            </Link>
-          ))}
+      {/* Mobile Full-Screen White Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-x-0 top-[72px] bottom-0 bg-white z-40 overflow-y-auto px-6 py-8 flex flex-col justify-between border-t border-[rgba(20,32,27,0.08)] lg:hidden">
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <Link
+                to="/tours"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+              >
+                Tours & Journeys
+              </Link>
+              <Link
+                to="/destinations"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+              >
+                Destinations
+              </Link>
+              <Link
+                to="/experiences"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+              >
+                Experiences
+              </Link>
+              <Link
+                to="/guidebook"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+              >
+                Travel Guide
+              </Link>
+              <Link
+                to="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+              >
+                Contact
+              </Link>
+            </div>
 
-          <div className="mt-3 pt-3 border-t border-border">
-            <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground px-2 mb-1.5">Traveler &amp; Trade Hub</div>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <Link to="/faq" onClick={() => setOpen(false)} className="rounded-lg p-2 bg-muted/60 hover:bg-muted font-medium">FAQ &amp; Visas</Link>
-              <Link to="/kyc" onClick={() => setOpen(false)} className="rounded-lg p-2 bg-muted/60 hover:bg-muted font-medium">Guest KYC</Link>
-              <Link to="/b2b-portal" onClick={() => setOpen(false)} className="rounded-lg p-2 bg-muted/60 hover:bg-muted font-medium">B2B Trade</Link>
-              <Link to="/admin" onClick={() => setOpen(false)} className="rounded-lg p-2 bg-muted/60 hover:bg-muted font-medium">Staff Portal</Link>
+            <div className="pt-6 border-t border-[rgba(20,32,27,0.08)] flex items-center gap-4">
+              <div className="flex items-center gap-1.5 text-xs text-[#5B6660] border border-[rgba(20,32,27,0.12)] rounded-full px-3 py-1.5">
+                <Globe className="w-3.5 h-3.5 text-[#B98B3C]" />
+                <span className="font-medium">EN</span>
+              </div>
+              <CurrencySelector />
+            </div>
+
+            <div className="pt-4 space-y-2 text-xs text-[#5B6660]">
+              <div className="eyebrow">Regional Desks</div>
+              <div className="flex items-center gap-2">
+                <span>🇧🇹 Bhutan:</span>
+                <a href="tel:+97517970050" className="font-medium text-[#14201B]">+975-1797-0050</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>💬 WhatsApp:</span>
+                <a href="https://wa.me/918514889385" className="font-medium text-emerald-700">+91-8514889385</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>🇦🇺 Australia:</span>
+                <a href="tel:+61404343370" className="font-medium text-[#14201B]">+61-404-343-370</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>🇬🇧 United Kingdom:</span>
+                <a href="tel:+447586203728" className="font-medium text-[#14201B]">+44-7586203728</a>
+              </div>
             </div>
           </div>
 
-          <div className="mt-3 pt-3 border-t border-border">
+          <div className="pt-8 border-t border-[rgba(20,32,27,0.08)]">
             <Link
               to="/plan"
-              onClick={() => setOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-xl bg-gradient-gold py-3 text-sm font-bold text-primary-foreground shadow-gold"
+              onClick={() => setMobileMenuOpen(false)}
+              className="btn-pill-primary w-full justify-center"
             >
-              <Sparkles className="w-4 h-4" /> Plan Tailor-Made Journey
+              Plan Your Tour
             </Link>
           </div>
         </div>

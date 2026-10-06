@@ -93,7 +93,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Figtree:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "TravelAgency",
+          "name": "Golden Takin Holidays",
+          "url": "https://www.goldentakinholidays.bt",
+          "logo": "https://www.goldentakinholidays.bt/favicon.ico",
+          "telephone": "+975-1797-0050",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Norzin Lam, Post Box 1024",
+            "addressLocality": "Thimphu",
+            "addressCountry": "BT"
+          },
+          "description": "Department of Tourism licensed Inbound Tour Operator headquartered in Thimphu, Bhutan, crafting tailor-made journeys across Bhutan, Nepal, Tibet and India (NE)."
+        }),
       },
     ],
   }),
@@ -126,14 +146,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <CurrencyProvider>
-        {/* Top Contact Bar with Phone Desks & UK Promo Code */}
-        <TopContactBar onOpenPromo={openPromo} />
-
-        {/* Global Navigation */}
+        {/* Global Clean Navigation (Single Row, 72px) */}
         <Navbar onOpenPromo={openPromo} />
 
-        {/* Main Content Area (padding-top accounts for TopContactBar + Navbar) */}
-        <main className="min-h-screen pt-14 sm:pt-16">
+        {/* Main Content Area */}
+        <main className="min-h-screen">
           <Outlet />
         </main>
 
@@ -143,7 +160,7 @@ function RootComponent() {
         {/* Promotional Flyer Popup Modal (Auto-opens on first visit, or when triggered) */}
         <PromoPopupModal />
 
-        {/* Floating Quick Triggers (Cleanly stacked, zero collision) */}
+        {/* Floating Quick Triggers */}
         <WhatsAppFab />
         <AiAssistant />
         <Toaster position="top-right" richColors />
