@@ -1312,14 +1312,14 @@ export const categories = [
 ];
 
 export const destinations = [
-  { name: "Paro", desc: "Sacred valley, Taktsang & international gateway", image: tigersNest, slug: "paro" },
-  { name: "Thimphu", desc: "Capital of a kingdom in the clouds", image: thimphu, slug: "thimphu" },
-  { name: "Punakha", desc: "Former winter capital, dzong & river confluence", image: punakha, slug: "punakha" },
-  { name: "Phobjikha", desc: "Glacial valley & black-necked crane habitat", image: bumthang, slug: "phobjikha" },
-  { name: "Kathmandu (Nepal)", desc: "Valley of 7 UNESCO World Heritage Sites", image: historical, slug: "kathmandu" },
-  { name: "Pokhara (Nepal)", desc: "Phewa Lake, Sarangkot sunrise & Annapurna peaks", image: culture, slug: "pokhara" },
-  { name: "Lhasa & Mt. Kailash (Tibet)", desc: "Potala Palace, Jokhang & Sacred Trans-Himalaya", image: festival, slug: "lhasa" },
-  { name: "India North-East", desc: "Hasimara, Alipurduar, Siliguri & Assam overland gateways", image: tropical, slug: "india-ne" },
+  { name: "Paro", country: "Bhutan", desc: "Sacred valley, Taktsang & international gateway", image: tigersNest, slug: "paro" },
+  { name: "Thimphu", country: "Bhutan", desc: "Capital of a kingdom in the clouds", image: thimphu, slug: "thimphu" },
+  { name: "Punakha", country: "Bhutan", desc: "Former winter capital, dzong & river confluence", image: punakha, slug: "punakha" },
+  { name: "Phobjikha", country: "Bhutan", desc: "Glacial valley & black-necked crane habitat", image: bumthang, slug: "phobjikha" },
+  { name: "Kathmandu, Nepal", country: "Nepal", desc: "Valley of 7 UNESCO World Heritage Sites", image: historical, slug: "kathmandu" },
+  { name: "Pokhara, Nepal", country: "Nepal", desc: "Phewa Lake, Sarangkot sunrise & Annapurna peaks", image: culture, slug: "pokhara" },
+  { name: "Lhasa & Mt. Kailash, Tibet", country: "Tibet", desc: "Potala Palace, Jokhang & Sacred Trans-Himalaya", image: festival, slug: "lhasa" },
+  { name: "India North-East", country: "India North-East", desc: "Hasimara, Alipurduar, Siliguri & Assam overland gateways", image: tropical, slug: "india-ne" },
 ];
 
 export const experiences = [

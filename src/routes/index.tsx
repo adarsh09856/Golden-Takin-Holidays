@@ -53,6 +53,7 @@ function Home() {
   const settings = useSiteSettings();
   const navigate = useNavigate();
   const [activeCat, setActiveCat] = useState(0);
+  const [activeDestCountry, setActiveDestCountry] = useState("All");
   const [q, setQ] = useState("");
   const [dates, setDates] = useState("");
   const [guests, setGuests] = useState("");
@@ -400,28 +401,82 @@ function Home() {
         </div>
       </section>
 
-      {/* ============ SACRED DESTINATIONS ============ */}
-      <section className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 sm:py-28">
-        <div className="mb-12 mx-auto max-w-3xl text-center">
-          <div className="eyebrow text-saffron">Where to wander</div>
-          <h2 className="mt-3 font-display text-5xl font-extrabold leading-[0.92] sm:text-7xl">Sacred destinations</h2>
-          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">A clean visual map of valleys, cities and cultural regions your itinerary can combine.</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {destinations.map((d, i) => (
-            <Reveal key={d.slug} delay={i * 0.05}>
-              <Link to="/destinations" className="group relative block aspect-[4/5] overflow-hidden rounded-2xl">
-                <img src={d.image} alt={d.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-5 text-hero-foreground">
-                  <div className="mb-2 flex items-center gap-2 eyebrow text-saffron"><MapPin className="h-3 w-3" /> Bhutan</div>
-                  <h3 className="font-display text-3xl font-bold">{d.name}</h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-hero-foreground/70">{d.desc}</p>
-                  <span className="mt-4 inline-flex rounded-xl bg-background/92 px-3 py-2 text-xs font-semibold text-primary">Explore</span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
+      {/* ============ 5. DESTINATIONS ============ */}
+      <section className="section-padding bg-white">
+        <div className="site-container">
+          <div className="mb-12 max-w-3xl">
+            <span className="eyebrow eyebrow-line">Where to wander</span>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-light text-[#14201B] leading-tight">
+              Sacred <em>destinations</em>
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[#5B6660] leading-relaxed font-light">
+              A clean visual map of valleys, cities and cultural regions your itinerary can combine.
+            </p>
+          </div>
+
+          {/* Group by country tab row */}
+          <div className="mb-10 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            {["All", "Bhutan", "Nepal", "Tibet", "India North-East"].map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setActiveDestCountry(c)}
+                className={`shrink-0 rounded-full px-5 py-2 text-xs font-semibold transition ${
+                  activeDestCountry === c
+                    ? "bg-[#1E3B33] text-white shadow-sm"
+                    : "bg-[#FAF8F3] text-[#5B6660] border border-[rgba(20,32,27,0.08)] hover:border-[#B98B3C] hover:text-[#14201B]"
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+
+          {/* Grid of 8 image cards (4 cols desktop, 2 tablet, 1 mobile) */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {destinations
+              .filter(
+                (d) =>
+                  activeDestCountry === "All" ||
+                  (d.country && d.country.toLowerCase().includes(activeDestCountry.toLowerCase()))
+              )
+              .map((d, i) => (
+                <Reveal key={d.slug} delay={i * 0.04}>
+                  <Link
+                    to="/destinations"
+                    className="group premium-card flex flex-col overflow-hidden h-full"
+                  >
+                    <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF8F3]">
+                      <img
+                        src={d.image}
+                        alt={d.name}
+                        loading="lazy"
+                        className="h-full w-full object-cover img-zoom"
+                      />
+                      <div className="absolute top-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#14201B] backdrop-blur shadow-sm">
+                        {d.country ?? "Bhutan"}
+                      </div>
+                    </div>
+
+                    <div className="p-5 flex flex-1 flex-col justify-between">
+                      <div>
+                        <h3 className="font-display text-2xl font-light text-[#14201B] group-hover:text-[#B98B3C] transition-colors">
+                          {d.name}
+                        </h3>
+                        <p className="mt-1.5 text-xs text-[#5B6660] leading-relaxed line-clamp-2">
+                          {d.desc}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 pt-3 border-t border-[rgba(20,32,27,0.08)] flex items-center justify-between text-xs font-semibold text-[#1E3B33] group-hover:text-[#B98B3C]">
+                        <span>Explore</span>
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+          </div>
         </div>
       </section>
 
