@@ -76,135 +76,182 @@ function Home() {
 
   return (
     <>
-      {/* ============ MAGAZINE HERO ============ */}
-      <section className="relative min-h-[94svh] overflow-hidden bg-ink text-hero-foreground">
-        <div className="absolute inset-0">
-          <img src={hero} alt="Dawn over Bhutanese valleys" className="h-full w-full object-cover animate-float-slow" style={{ animationDuration: "26s" }} />
-          <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
-          <div className="absolute inset-0 mandala-bg opacity-25" />
-          <div className="absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-saffron/25 blur-3xl" />
-          <div className="absolute -right-20 bottom-10 h-80 w-80 rounded-full bg-primary/40 blur-3xl" />
-        </div>
+      {/* ============ 1. HERO (min-height 92vh) ============ */}
+      <section className="relative min-h-[92vh] bg-[#FAF8F3] pt-24 pb-20 lg:pt-32 lg:pb-28 overflow-hidden">
+        <div className="site-container">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+            {/* Left Column: Heading, Subtitle, CTAs, Trust points */}
+            <div className="lg:col-span-7">
+              {/* Pill label */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(185,139,60,0.30)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#B98B3C] shadow-sm mb-6">
+                <span>TCB-licensed · Thimphu, Bhutan</span>
+              </div>
 
-        <div className="relative mx-auto grid max-w-[1500px] gap-10 px-4 pb-10 pt-28 sm:px-6 sm:pt-36 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:pb-16 xl:gap-16">
-          <div className="min-w-0 animate-rise-in">
-            <div className="mb-6 flex items-center gap-3">
-              <span className="h-px w-12 bg-gradient-gold" />
-              <span className="eyebrow text-saffron">{settings.companyName} · TCB-licensed, Thimphu</span>
+              {/* H1 with one italic gold word */}
+              <h1 className="font-display text-[42px] leading-[1.08] sm:text-[56px] lg:text-[68px] xl:text-[76px] font-light text-[#14201B] tracking-tight">
+                Explore <em>Bhutan</em>, Nepal, Tibet &amp; India (NE) with Us
+              </h1>
+
+              <p className="mt-6 text-lg sm:text-xl text-[#5B6660] leading-relaxed max-w-2xl font-light">
+                Journeys That Stay With You — Curated Cultural Tours, Academic Field Studies, Corporate MICE Retreats, Romantic Honeymoons &amp; Trans-Himalayan Expeditions.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link to="/plan" className="btn-pill-primary">
+                  <Sparkles className="w-4 h-4 text-[#B98B3C]" />
+                  <span>Plan with AI</span>
+                </Link>
+                <Link to="/tours" className="btn-link-arrow">
+                  <span>All Tours</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              {/* Clean row of 3 small items with icons */}
+              <div className="mt-10 pt-8 border-t border-[rgba(20,32,27,0.10)] grid gap-4 sm:grid-cols-3 text-xs text-[#5B6660]">
+                <div className="flex items-center gap-2.5">
+                  <Shield className="h-4 w-4 shrink-0 text-[#B98B3C]" />
+                  <span className="font-medium text-[#14201B]">TCB-licensed inbound operator</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Award className="h-4 w-4 shrink-0 text-[#B98B3C]" />
+                  <span className="font-medium text-[#14201B]">28 ready-to-book packages</span>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Globe2 className="h-4 w-4 shrink-0 text-[#B98B3C]" />
+                  <span className="font-medium text-[#14201B]">Visa, SDF &amp; permits handled</span>
+                </div>
+              </div>
             </div>
-            {settings.announcement && (
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-saffron/40 bg-saffron/10 px-4 py-2 text-xs font-semibold text-saffron backdrop-blur">
-                <Sparkles className="h-3.5 w-3.5" /> {settings.announcement}
-              </div>
-            )}
-            <h1 className="max-w-4xl font-display text-[3.4rem] font-extrabold leading-[0.9] sm:text-[5.4rem] lg:text-[6.6rem] xl:text-[7.4rem]">
-              {settings.heroTitle}
-            </h1>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-hero-foreground/82 sm:text-xl">
-              {settings.heroSubtitle}
-            </p>
 
-            <div className="mt-8 max-w-5xl rounded-2xl border border-hero-foreground/12 bg-background/95 p-2 text-foreground shadow-deep backdrop-blur-xl">
-              <div className="flex gap-1 overflow-x-auto px-1 pb-2 scrollbar-hide">
-                {categories.map((c, i) => (
-                  <button key={c} onClick={() => setActiveCat(i)} className={`shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition sm:px-4 ${activeCat === i ? "bg-gradient-gold text-primary-foreground shadow-gold" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
-                    {c}
-                  </button>
-                ))}
+            {/* Right Column: Large rounded photo with smaller overlapping photo and white chip */}
+            <div className="relative lg:col-span-5 flex justify-center lg:justify-end">
+              <div className="relative w-full max-w-[480px]">
+                {/* Main large photo */}
+                <div className="aspect-[4/5] overflow-hidden rounded-[24px] border border-[rgba(20,32,27,0.08)] bg-white shadow-xl">
+                  <img
+                    src={hero}
+                    alt="Bhutan valley landscape"
+                    className="h-full w-full object-cover img-zoom"
+                  />
+                </div>
+
+                {/* Overlapping smaller photo */}
+                <div className="absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 w-44 sm:w-56 aspect-[4/5] overflow-hidden rounded-[20px] border-4 border-white shadow-2xl bg-white hidden xs:block">
+                  <img
+                    src={tigersNest}
+                    alt="Tiger's Nest monastery"
+                    className="h-full w-full object-cover img-zoom"
+                  />
+                </div>
+
+                {/* Small white chip */}
+                <div className="absolute -top-3 right-4 rounded-full border border-[rgba(20,32,27,0.08)] bg-white/95 px-4 py-2 text-xs font-semibold text-[#14201B] shadow-md backdrop-blur">
+                  <span className="text-[#B98B3C]">28 packages</span> · 8 valleys &amp; regions
+                </div>
               </div>
+            </div>
+          </div>
+
+          {/* Bottom Floating Search Bar & Category Pills */}
+          <div className="mt-16 pt-8">
+            {/* Single horizontally scrollable row of the 15 category pills */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-hide">
+              {categories.map((c, i) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setActiveCat(i)}
+                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium transition ${
+                    activeCat === i
+                      ? "bg-[#1E3B33] text-white shadow-sm"
+                      : "bg-white text-[#5B6660] border border-[rgba(20,32,27,0.10)] hover:border-[#B98B3C] hover:text-[#14201B]"
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+
+            {/* Floating Search Bar */}
+            <div className="rounded-2xl border border-[rgba(20,32,27,0.10)] bg-white p-3 shadow-lg">
               <form
-                onSubmit={(event) => { event.preventDefault(); runSearch(); }}
-                className="grid gap-2 rounded-xl border border-border bg-card p-2 md:grid-cols-[1.4fr_1fr_1fr_auto]"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runSearch();
+                }}
+                className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_auto]"
               >
-                <label className="flex min-w-0 items-center gap-3 rounded-lg bg-input px-3 py-3 transition focus-within:ring-2 focus-within:ring-ring">
-                  <Search className="h-4 w-4 shrink-0 text-saffron" />
-                  <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Destination or experience" aria-label="Destination or experience" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
-                </label>
-                <label className="flex min-w-0 items-center gap-3 rounded-lg bg-input px-3 py-3 transition focus-within:ring-2 focus-within:ring-ring">
-                  <Calendar className="h-4 w-4 shrink-0 text-saffron" />
-                  <input type="date" value={dates} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setDates(e.target.value)} aria-label="Travel date" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground" />
-                </label>
-                <label className="flex min-w-0 items-center gap-3 rounded-lg bg-input px-3 py-3 transition focus-within:ring-2 focus-within:ring-ring">
-                  <Users className="h-4 w-4 shrink-0 text-saffron" />
-                  <select value={guests} onChange={(e) => setGuests(e.target.value)} aria-label="Guests" className="min-w-0 flex-1 bg-transparent text-sm outline-none">
+                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-3 border border-[rgba(20,32,27,0.06)]">
+                  <Search className="h-4 w-4 shrink-0 text-[#B98B3C]" />
+                  <input
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    placeholder="Destination or experience"
+                    aria-label="Destination or experience"
+                    className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none placeholder:text-[#5B6660]"
+                  />
+                </div>
+
+                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-3 border border-[rgba(20,32,27,0.06)]">
+                  <Calendar className="h-4 w-4 shrink-0 text-[#B98B3C]" />
+                  <input
+                    type="date"
+                    value={dates}
+                    min={new Date().toISOString().slice(0, 10)}
+                    onChange={(e) => setDates(e.target.value)}
+                    aria-label="Travel date"
+                    className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none"
+                  />
+                </div>
+
+                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-3 border border-[rgba(20,32,27,0.06)]">
+                  <Users className="h-4 w-4 shrink-0 text-[#B98B3C]" />
+                  <select
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    aria-label="Guests"
+                    className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none"
+                  >
                     <option value="">Guests</option>
                     {["1", "2", "3", "4", "5", "6", "8", "10", "15+"].map((g) => (
-                      <option key={g} value={g}>{g} {g === "1" ? "traveller" : "travellers"}</option>
+                      <option key={g} value={g}>
+                        {g} {g === "1" ? "traveller" : "travellers"}
+                      </option>
                     ))}
                   </select>
-                </label>
-                <button type="submit" className="sheen-on-hover inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-gold px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:shadow-gold">
-                  Search <Sparkles className="h-4 w-4" />
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn-pill-primary w-full sm:w-auto"
+                >
+                  <span>Search</span>
                 </button>
               </form>
-              <div className="flex flex-wrap items-center gap-2 px-2 pb-1 pt-2 text-xs text-muted-foreground">
-                <span className="font-semibold uppercase tracking-wide">Popular</span>
+
+              {/* Popular chips */}
+              <div className="flex flex-wrap items-center gap-2 px-3 pt-3 text-xs text-[#5B6660]">
+                <span className="font-semibold text-[#14201B]">Popular:</span>
                 {["Tiger's Nest", "Honeymoon", "Trekking", "Birdwatching", "Family", "Punakha"].map((s) => (
-                  <button key={s} type="button" onClick={() => { setQ(s); navigate({ to: "/tours", search: { q: s, category: "All Tours", dates: dates.trim(), guests: guests.trim() } }); }} className="rounded-full border border-border px-3 py-1 font-medium transition hover:border-saffron hover:text-saffron">
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => {
+                      setQ(s);
+                      navigate({
+                        to: "/tours",
+                        search: { q: s, category: "All Tours", dates: dates.trim(), guests: guests.trim() },
+                      });
+                    }}
+                    className="rounded-full bg-[#FAF8F3] border border-[rgba(20,32,27,0.08)] px-3 py-1 font-medium text-[#14201B] transition hover:border-[#B98B3C] hover:text-[#B98B3C]"
+                  >
                     {s}
                   </button>
                 ))}
               </div>
             </div>
-
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link to="/tours" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:shadow-gold">All Tours <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/plan" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-saffron bg-hero-foreground/8 px-5 py-3 text-sm font-semibold text-saffron backdrop-blur transition hover:bg-saffron hover:text-primary-foreground"><Sparkles className="h-4 w-4" /> Plan with AI</Link>
-            </div>
-
-            <div className="mt-7 grid gap-3 text-xs text-hero-foreground/74 sm:grid-cols-3 lg:max-w-3xl">
-              <div className="flex min-w-0 items-center gap-2"><Shield className="h-4 w-4 shrink-0 text-saffron" /><span>TCB-licensed inbound operator</span></div>
-              <div className="flex min-w-0 items-center gap-2"><Star className="h-4 w-4 shrink-0 fill-saffron text-saffron" /><span>{tours.length} ready-to-book packages</span></div>
-              <div className="flex min-w-0 items-center gap-2"><Globe2 className="h-4 w-4 shrink-0 text-saffron" /><span>Visa, SDF & permits handled</span></div>
-            </div>
-          </div>
-
-          <aside className="dark-panel self-end rounded-2xl p-5 text-hero-foreground sm:p-6">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-              <div className="min-w-0">
-                <div className="eyebrow text-saffron">Live planning desk</div>
-                <h2 className="mt-2 font-display text-3xl font-bold leading-none">AI + Bhutan specialist</h2>
-              </div>
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full border border-saffron text-saffron animate-pulse-gold">
-                <Sparkles className="h-6 w-6" />
-              </div>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-hero-foreground/72">Start with instant routing; finish with a human-reviewed itinerary, permits, hotels and guide assignment.</p>
-            <div className="mt-5 grid gap-2">
-              {["Suggest culture tours", "Best time to visit", "Plan a 7-day Buddhist tour", "Build a college group trip"].map((s) => (
-                <button key={s} type="button" onClick={() => askAssistant(s)} className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-hero-foreground/12 bg-hero-foreground/8 px-3 py-2.5 text-left text-xs transition hover:border-saffron/60 hover:bg-hero-foreground/14">
-                  <span className="min-w-0 truncate">{s}</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-saffron transition group-hover:translate-x-0.5" />
-                </button>
-              ))}
-            </div>
-            <form
-              onSubmit={(e) => { e.preventDefault(); if (!ask.trim()) return; askAssistant(ask.trim()); setAsk(""); }}
-              className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-xl border border-hero-foreground/12 bg-hero-foreground/8 p-2"
-            >
-              <input value={ask} onChange={(e) => setAsk(e.target.value)} aria-label="Ask the travel assistant" placeholder="Ask anything..." className="min-w-0 bg-transparent px-2 text-xs outline-none placeholder:text-hero-foreground/45" />
-              <button type="submit" aria-label="Ask" className="grid h-9 w-9 place-items-center rounded-lg bg-gradient-gold text-primary-foreground"><Send className="h-4 w-4" /></button>
-            </form>
-          </aside>
-        </div>
-
-        {/* feature strip */}
-        <div className="relative mx-auto max-w-[1500px] px-4 pb-10 sm:px-6">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-            {features.map((f, i) => (
-              <Reveal key={f.title} delay={i * 0.06}>
-                <div className="grid h-full grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-xl border border-hero-foreground/12 bg-hero-foreground/9 p-4 backdrop-blur-xl transition hover:border-saffron/40 hover:bg-hero-foreground/14">
-                  <div className="grid h-10 w-10 place-items-center rounded-lg bg-saffron/18 text-saffron"><f.icon className="h-5 w-5" /></div>
-                  <div className="min-w-0">
-                    <div className="text-sm font-semibold text-hero-foreground">{f.title}</div>
-                    <div className="mt-1 text-xs leading-relaxed text-hero-foreground/65">{f.desc}</div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-6 flex items-center justify-center gap-2 eyebrow text-hero-foreground/55">
-            Scroll to explore <ChevronDown className="h-4 w-4 animate-bounce text-saffron" />
           </div>
         </div>
       </section>
