@@ -256,6 +256,45 @@ function Home() {
         </div>
       </section>
 
+      {/* ============ 3. WHY US (Sand Background, Two Columns, No Card Grid) ============ */}
+      <section className="bg-[#F2EEE6] section-padding border-y border-[rgba(20,32,27,0.06)]">
+        <div className="site-container">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Left Column: Eyebrow, H2, and one short line */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28">
+              <span className="eyebrow eyebrow-line">Why Golden Takin</span>
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl font-light text-[#14201B] leading-tight">
+                Quiet confidence, <em>sacred hospitality</em>.
+              </h2>
+              <p className="mt-6 text-lg text-[#5B6660] leading-relaxed font-light">
+                We operate exclusively as a licensed inbound DMC headquartered in Thimphu — no intermediaries, no generic tour buses.
+              </p>
+            </div>
+
+            {/* Right Column: 6 rows separated by hairlines */}
+            <div className="lg:col-span-7 divide-y divide-[rgba(20,32,27,0.10)] border-y border-[rgba(20,32,27,0.10)]">
+              {features.map((f, idx) => (
+                <div key={f.title} className="py-6 sm:py-7 flex items-start gap-5">
+                  <div className="shrink-0 pt-1">
+                    <span className="h-5 w-5 flex items-center justify-center text-[#B98B3C]">
+                      <span className="w-4 h-0.5 bg-[#B98B3C] inline-block" />
+                    </span>
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-lg font-semibold text-[#14201B]">
+                      {f.title}
+                    </h3>
+                    <p className="mt-1.5 text-[15px] text-[#5B6660] leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ============ MAGAZINE — FEATURED STORY ============ */}
       <section className="mx-auto max-w-[1500px] px-4 py-20 sm:px-6 sm:py-28">
         <div className="mb-12 grid items-end gap-8 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
