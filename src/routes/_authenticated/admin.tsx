@@ -323,7 +323,7 @@ function SettingsPanel({ saved, onSave }: { saved: boolean; onSave: () => void }
           </div>
           <label className="grid gap-1 text-xs font-semibold text-muted-foreground">
             WhatsApp number (with country code, digits only)
-            <input value={form.whatsappNumber} onChange={(e) => update("whatsappNumber", e.target.value.replace(/\D/g, ""))} placeholder="97517123456" className="rounded-lg border border-border bg-input px-4 py-3 text-sm font-medium text-foreground outline-none" />
+            <input value={form.whatsappNumber} onChange={(e) => update("whatsappNumber", e.target.value.replace(/\D/g, ""))} placeholder="918514889385" className="rounded-lg border border-border bg-input px-4 py-3 text-sm font-medium text-foreground outline-none" />
           </label>
           <div className="rounded-lg bg-muted p-3 text-[11px] text-muted-foreground">
             Payment gateway integration (Stripe / Razorpay / bKash) can be enabled later. Ask your operator to switch this to <b>Form only</b> when the gateway is live.

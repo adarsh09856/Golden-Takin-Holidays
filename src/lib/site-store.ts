@@ -7,7 +7,7 @@ export type BookingMode = "whatsapp" | "form";
 
 export type SiteSettings = {
   companyName: string;
-  whatsappNumber: string; // digits only, with country code e.g. 97517123456
+  whatsappNumber: string; // digits only, with country code e.g. 918514889385
   bookingMode: BookingMode;
   heroTitle: string;
   heroSubtitle: string;

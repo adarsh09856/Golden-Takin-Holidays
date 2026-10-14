@@ -5,6 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { useCurrency } from "@/lib/currency";
 import { ExternalLink, ShieldCheck, ShoppingBag, Sparkles, Star, Tag, Award } from "lucide-react";
 import cultureImg from "@/assets/culture.jpg";
+import takinMartLogo from "@/assets/takin-mart-logo.jpg";
 
 export const Route = createFileRoute("/store")({
   component: CraftStorePage,
@@ -155,13 +156,15 @@ export function CraftStorePage() {
         {/* Association Partnership Banner */}
         <div className="p-6 rounded-2xl bg-gradient-to-r from-gold/15 via-gold/5 to-card border border-gold/40 shadow-card flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
           <div className="flex items-center gap-4 text-center md:text-left">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gold/20 text-gold shrink-0">
-              <Award className="w-8 h-8" />
-            </span>
+            <img
+              src={takinMartLogo}
+              alt="Takin Mart"
+              className="h-16 w-16 rounded-2xl border border-gold/40 bg-white object-contain p-1 shadow-sm shrink-0"
+            />
             <div>
-              <div className="text-xs uppercase font-bold tracking-wider text-gold">Official Sourcing Alliance</div>
+              <div className="text-xs uppercase font-bold tracking-wider text-gold">Official Sourcing Alliance · TakinMart & HAB</div>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground mt-0.5">
-                Handicraft Association of Bhutan (HAB)
+                Handicraft Association of Bhutan (HAB) & TakinMart
               </h3>
               <p className="text-xs text-muted-foreground mt-1 max-w-xl">
                 Every purchase directly sustains traditional rural weavers, monastic painters, and high-altitude yak-herder communities with fair artisan compensation and certified geographical indication.
