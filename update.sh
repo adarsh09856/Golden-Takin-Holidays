@@ -11,32 +11,42 @@ PORT=3002
 echo "==> [1/4] Pulling latest updates from git repository..."
 git pull origin main
 
-echo "==> [2/4] Installing dependencies & building production application..."
-npm install --prefer-offline --no-audit 2>/dev/null || npm install
-export NITRO_PRESET="node-server"
-npm run build
-
-echo "==> [3/4] Gracefully stopping previous process on port ${PORT}..."
+echo "==> [2/4] Stopping previous process cleanly before replacing build output..."
 if command -v fuser >/dev/null 2>&1; then
     fuser -k -9 "${PORT}/tcp" 2>/dev/null || true
 fi
 if command -v lsof >/dev/null 2>&1; then
     lsof -ti :${PORT} | xargs -r kill -9 2>/dev/null || true
 fi
-if [ -f "goldentakin.pid" ]; then
-    OLD_PID=$(cat goldentakin.pid 2>/dev/null)
-    if [ -n "$OLD_PID" ]; then
-        kill -9 "$OLD_PID" 2>/dev/null || true
+for PID_FILE in goldentakin.pid /www/server/nodejs/vhost/pids/goldentakin.pid; do
+    if [ -f "$PID_FILE" ]; then
+        OLD_PID=$(cat "$PID_FILE" 2>/dev/null)
+        if [ -n "$OLD_PID" ]; then
+            kill -9 "$OLD_PID" 2>/dev/null || true
+        fi
+        rm -f "$PID_FILE"
     fi
-    rm -f goldentakin.pid
+done
+sleep 1
+
+echo "==> [3/4] Installing dependencies & building production application..."
+npm install --prefer-offline --no-audit 2>/dev/null || npm install
+export NITRO_PRESET="node-server"
+npm run build
+if id www >/dev/null 2>&1; then
+    chown -R www:www .output 2>/dev/null || true
 fi
-sleep 2
 
 echo "==> [4/4] Starting Golden Takin Holidays on Port ${PORT}..."
-PORT=${PORT} NITRO_PORT=${PORT} nohup node .output/server/index.mjs > goldentakin.log 2>&1 &
-NEW_PID=$!
-echo "$NEW_PID" > goldentakin.pid
-disown -h "$NEW_PID" 2>/dev/null || true
+if [ -x "/www/server/nodejs/vhost/scripts/goldentakin.sh" ]; then
+    bash /www/server/nodejs/vhost/scripts/goldentakin.sh
+    NEW_PID=$(cat /www/server/nodejs/vhost/pids/goldentakin.pid 2>/dev/null || echo "started")
+else
+    PORT=${PORT} NITRO_PORT=${PORT} nohup node .output/server/index.mjs > goldentakin.log 2>&1 &
+    NEW_PID=$!
+    echo "$NEW_PID" > goldentakin.pid
+    disown -h "$NEW_PID" 2>/dev/null || true
+fi
 
 echo "==> Waiting for server to initialize..."
 for i in 1 2 3 4 5; do

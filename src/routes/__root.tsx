@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { TopContactBar } from "@/components/TopContactBar";
@@ -38,6 +38,19 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const message = error instanceof Error ? error.message : String(error ?? "");
+  const isChunkError =
+    /dynamically imported module|Importing a module script|Loading chunk|Failed to load|ENOENT/i.test(message);
+
+  useEffect(() => {
+    if (!isChunkError || typeof window === "undefined") return;
+    const key = "gth_chunk_reload";
+    if (!sessionStorage.getItem(key)) {
+      sessionStorage.setItem(key, "1");
+      window.location.reload();
+    }
+  }, [isChunkError]);
+
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
@@ -46,6 +59,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
         <div className="mt-6 flex justify-center gap-3">
           <button
             onClick={() => {
+              if (isChunkError && typeof window !== "undefined") {
+                sessionStorage.removeItem("gth_chunk_reload");
+                window.location.reload();
+                return;
+              }
               router.invalidate();
               reset();
             }}

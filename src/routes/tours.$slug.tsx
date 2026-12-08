@@ -28,7 +28,15 @@ export const Route = createFileRoute("/tours/$slug")({
   }),
   component: TourDetail,
   notFoundComponent: () => <div className="pt-40 text-center"><h1 className="font-display text-4xl">Tour not found</h1></div>,
-  errorComponent: ({ reset }) => <div className="pt-40 text-center"><button onClick={reset}>Retry</button></div>,
+  errorComponent: ({ reset }) => (
+    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 pt-24 text-center">
+      <h1 className="font-display text-2xl">Unable to load this tour package</h1>
+      <div className="mt-5 flex gap-3">
+        <button onClick={() => { reset(); if (typeof window !== "undefined") window.location.reload(); }} className="btn-pill-primary">Retry</button>
+        <Link to="/tours" className="btn-pill-secondary">All tours</Link>
+      </div>
+    </div>
+  ),
 });
 
 const galleryTitles = ["Valley arrival", "Dzong courtyard", "High pass view"];
