@@ -61,6 +61,21 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
     setContactOpen(false);
   }, [location.pathname]);
 
+  // Lock body scroll & support Escape key when mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   // Country groups for Destinations mega menu
   const destinationGroups = [
     {
@@ -101,24 +116,24 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
           : "bg-white/90 backdrop-blur-sm border-b border-[rgba(20,32,27,0.06)]"
       }`}
     >
-      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between px-6 sm:px-8">
+      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-3 px-3.5 sm:px-6 lg:px-8">
         {/* Left: Logo */}
-        <Link to="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="h-10 w-10 overflow-hidden rounded-xl bg-[#FAF8F3] border border-[rgba(20,32,27,0.08)] p-1 transition-transform group-hover:scale-105">
+        <Link to="/" className="flex min-w-0 lg:shrink-0 items-center gap-2 sm:gap-3 group">
+          <div className="h-8 w-8 sm:h-10 sm:w-10 shrink-0 overflow-hidden rounded-xl bg-[#FAF8F3] border border-[rgba(20,32,27,0.08)] p-1 transition-transform group-hover:scale-105">
             <img src={emblem} alt="Golden Takin Emblem" className="h-full w-full object-contain" />
           </div>
-          <div className="leading-tight">
-            <div className="font-display text-lg font-normal tracking-tight text-[#14201B]">
+          <div className="min-w-0 leading-tight">
+            <div className="font-display text-[14px] sm:text-lg font-normal tracking-tight text-[#14201B] whitespace-nowrap">
               Golden Takin Holidays
             </div>
-            <div className="text-[10px] tracking-[0.16em] uppercase text-[#5B6660]">
+            <div className="text-[8.5px] sm:text-[10px] tracking-[0.06em] sm:tracking-[0.12em] uppercase text-[#5B6660] whitespace-nowrap">
               Bhutan · Nepal · Tibet · India (NE)
             </div>
           </div>
         </Link>
 
         {/* Centre Nav (ONLY 5 Links) */}
-        <nav className="hidden lg:flex items-center gap-8 text-[15px] font-medium text-[#14201B]">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm xl:text-[15px] font-medium text-[#14201B] whitespace-nowrap">
           {/* 1. Tours & Journeys Mega Menu */}
           <div className="relative" ref={toursRef}>
             <button
@@ -128,7 +143,7 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
                 setDestMenuOpen(false);
                 setContactOpen(false);
               }}
-              className={`flex items-center gap-1.5 py-2 transition-colors hover:text-[#B98B3C] ${
+              className={`flex items-center gap-1 py-2 whitespace-nowrap transition-colors hover:text-[#B98B3C] ${
                 toursMenuOpen || location.pathname.startsWith("/tours") ? "text-[#B98B3C] font-semibold" : ""
               }`}
             >
@@ -240,7 +255,7 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
           {/* 4. Travel Guide */}
           <Link
             to="/guidebook"
-            className={`transition-colors hover:text-[#B98B3C] ${
+            className={`whitespace-nowrap transition-colors hover:text-[#B98B3C] ${
               location.pathname === "/guidebook" ? "text-[#B98B3C] font-semibold" : ""
             }`}
           >
@@ -344,9 +359,9 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
         </nav>
 
         {/* Right Nav (International elements & Plan Tour pill) */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex shrink-0 items-center gap-2.5 xl:gap-3.5">
           {/* Language Indicator */}
-          <div className="flex items-center gap-1.5 text-xs text-[#5B6660] border border-[rgba(20,32,27,0.12)] rounded-full px-3 py-1.5">
+          <div className="flex items-center gap-1.5 text-xs text-[#5B6660] border border-[rgba(20,32,27,0.12)] rounded-full px-2.5 py-1.5 whitespace-nowrap">
             <Globe className="w-3.5 h-3.5 text-[#B98B3C]" />
             <span className="font-medium">EN</span>
           </div>
@@ -355,21 +370,23 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
           <CurrencySelector compact />
 
           {/* Plan Tour pill button */}
-          <Link to="/plan" className="btn-pill-primary">
+          <Link to="/plan" className="btn-pill-primary whitespace-nowrap">
             Plan Tour
           </Link>
         </div>
 
         {/* Mobile: Logo + Plan Tour pill + Hamburger */}
-        <div className="flex items-center gap-2.5 lg:hidden">
-          <Link to="/plan" className="btn-pill-primary text-xs py-2 px-3.5">
+        <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
+          <Link to="/plan" className="btn-pill-primary text-xs min-h-[38px] py-2 px-3 whitespace-nowrap">
             Plan Tour
           </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
-            className="p-2 text-[#14201B] hover:text-[#B98B3C]"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="grid h-11 w-11 place-items-center rounded-xl text-[#14201B] hover:bg-[#FAF8F3] hover:text-[#B98B3C] transition"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -378,84 +395,90 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
 
       {/* Mobile Full-Screen White Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-0 top-[72px] bottom-0 bg-white z-40 overflow-y-auto px-6 py-8 flex flex-col justify-between border-t border-[rgba(20,32,27,0.08)] lg:hidden">
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+          className="fixed inset-x-0 top-[72px] h-[calc(100dvh-72px)] bg-white z-40 overflow-y-auto overscroll-contain px-5 py-6 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] flex flex-col justify-between border-t border-[rgba(20,32,27,0.08)] lg:hidden"
+        >
           <div className="space-y-6">
-            <div className="space-y-4">
+            <div className="space-y-1">
               <Link
                 to="/tours"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+                className="flex min-h-[44px] items-center font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
               >
                 Tours & Journeys
               </Link>
               <Link
                 to="/destinations"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+                className="flex min-h-[44px] items-center font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
               >
                 Destinations
               </Link>
               <Link
                 to="/experiences"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+                className="flex min-h-[44px] items-center font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
               >
                 Experiences
               </Link>
               <Link
                 to="/guidebook"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+                className="flex min-h-[44px] items-center font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
               >
                 Travel Guide
               </Link>
               <Link
                 to="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
+                className="flex min-h-[44px] items-center font-display text-2xl font-light text-[#14201B] hover:text-[#B98B3C]"
               >
                 Contact
               </Link>
             </div>
 
-            <div className="pt-6 border-t border-[rgba(20,32,27,0.08)] flex items-center gap-4">
-              <div className="flex items-center gap-1.5 text-xs text-[#5B6660] border border-[rgba(20,32,27,0.12)] rounded-full px-3 py-1.5">
+            <div className="pt-5 border-t border-[rgba(20,32,27,0.08)] flex flex-wrap items-center gap-3">
+              <div className="flex min-h-[40px] items-center gap-1.5 text-xs text-[#5B6660] border border-[rgba(20,32,27,0.12)] rounded-full px-3 py-1.5">
                 <Globe className="w-3.5 h-3.5 text-[#B98B3C]" />
                 <span className="font-medium">EN</span>
               </div>
               <CurrencySelector />
             </div>
 
-            <div className="pt-4 space-y-2 text-xs text-[#5B6660]">
-              <div className="eyebrow">Regional Desks</div>
-              <div className="flex items-center gap-2">
+            <div className="pt-4 space-y-1 text-xs text-[#5B6660]">
+              <div className="eyebrow mb-2">Regional Desks</div>
+              <div className="flex min-h-[40px] items-center gap-2">
                 <span>🇧🇹 Bhutan:</span>
-                <a href="tel:+97517970050" className="font-medium text-[#14201B]">+975-1797-0050</a>
+                <a href="tel:+97517970050" className="font-medium text-[#14201B] py-1">+975-1797-0050</a>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex min-h-[40px] items-center gap-2">
                 <span>💬 WhatsApp:</span>
-                <a href="https://wa.me/918514889385" className="font-medium text-emerald-700">+91-8514889385</a>
+                <a href="https://wa.me/918514889385" className="font-medium text-emerald-700 py-1">+91-8514889385</a>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex min-h-[40px] items-center gap-2">
                 <span>🇮🇳 India:</span>
-                <a href="tel:+919874717676" className="font-medium text-[#14201B]">+91-9874717676</a>
+                <a href="tel:+919874717676" className="font-medium text-[#14201B] py-1">+91-9874717676</a>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex min-h-[40px] items-center gap-2">
                 <span>🇦🇺 Australia:</span>
-                <a href="tel:+61404343370" className="font-medium text-[#14201B]">+61-404-343-370</a>
+                <a href="tel:+61404343370" className="font-medium text-[#14201B] py-1">+61-404-343-370</a>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex min-h-[40px] items-center gap-2">
                 <span>🇬🇧 United Kingdom:</span>
-                <a href="tel:+447586203728" className="font-medium text-[#14201B]">+44-7586203728</a>
+                <a href="tel:+447586203728" className="font-medium text-[#14201B] py-1">+44-7586203728</a>
               </div>
             </div>
           </div>
 
-          <div className="pt-8 border-t border-[rgba(20,32,27,0.08)]">
+          <div className="pt-6 border-t border-[rgba(20,32,27,0.08)]">
             <Link
               to="/plan"
               onClick={() => setMobileMenuOpen(false)}
-              className="btn-pill-primary w-full justify-center"
+              className="btn-pill-primary w-full justify-center min-h-[44px]"
             >
               Plan Your Tour
             </Link>

@@ -14,7 +14,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-5 right-5 z-[70] grid h-14 w-14 place-items-center rounded-full text-white shadow-deep transition hover:scale-105 sm:h-16 sm:w-16"
+      className="fixed bottom-20 right-6 z-40 hidden sm:grid h-14 w-14 place-items-center rounded-full text-white shadow-deep transition hover:scale-105"
       style={{ background: "linear-gradient(135deg,#25D366,#128C7E)" }}
     >
       <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" />

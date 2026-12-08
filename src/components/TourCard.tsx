@@ -38,9 +38,9 @@ export function TourCard({ tour, idx = 0 }: { tour: Tour; idx?: number }) {
       </div>
 
       {/* Card Content */}
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-4 sm:p-6">
         {/* Title */}
-        <h3 className="font-display text-2xl font-light leading-snug text-[#14201B] transition-colors group-hover:text-[#B98B3C]">
+        <h3 className="font-display text-xl sm:text-2xl font-light leading-snug text-[#14201B] transition-colors group-hover:text-[#B98B3C]">
           <Link to="/tours/$slug" params={{ slug: tour.slug }}>
             {tour.title}
           </Link>
@@ -69,7 +69,7 @@ export function TourCard({ tour, idx = 0 }: { tour: Tour; idx?: number }) {
           <Link
             to="/tours/$slug"
             params={{ slug: tour.slug }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B98B3C] opacity-0 transition group-hover:opacity-100 hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B98B3C] opacity-100 sm:opacity-0 transition sm:group-hover:opacity-100 hover:underline py-1"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download brochure</span>
@@ -89,7 +89,7 @@ export function TourCard({ tour, idx = 0 }: { tour: Tour; idx?: number }) {
             to="/tours/$slug"
             params={{ slug: tour.slug }}
             aria-label={`View package ${tour.title}`}
-            className="grid h-10 w-10 place-items-center rounded-full border border-[rgba(20,32,27,0.15)] bg-white text-[#14201B] transition hover:border-[#B98B3C] hover:bg-[#FAF8F3] hover:text-[#B98B3C]"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[rgba(20,32,27,0.15)] bg-white text-[#14201B] transition hover:border-[#B98B3C] hover:bg-[#FAF8F3] hover:text-[#B98B3C]"
           >
             <ArrowRight className="w-4 h-4" />
           </Link>

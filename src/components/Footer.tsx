@@ -5,7 +5,7 @@ import { SafeEmail } from "@/components/SafeEmail";
 
 export function Footer({ onOpenPromo }: { onOpenPromo?: () => void }) {
   return (
-    <footer className="relative bg-[#1E3B33] text-[#FAF8F3] pt-16 pb-12 border-t border-[rgba(255,255,255,0.08)]">
+    <footer className="relative bg-[#1E3B33] text-[#FAF8F3] pt-14 sm:pt-16 pb-24 sm:pb-12 border-t border-[rgba(255,255,255,0.08)]">
       {/* 4 Clean Columns with generous spacing and 15px+ text */}
       <div className="site-container">
         <div className="grid gap-12 lg:grid-cols-12 pb-16 border-b border-[rgba(250,248,243,0.12)]">

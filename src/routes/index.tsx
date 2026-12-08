@@ -77,23 +77,23 @@ function Home() {
 
   return (
     <>
-      {/* ============ 1. HERO (min-height 92vh) ============ */}
-      <section className="relative min-h-[92vh] bg-[#FAF8F3] pt-24 pb-20 lg:pt-32 lg:pb-28 overflow-hidden">
+      {/* ============ 1. HERO (min-height 92dvh) ============ */}
+      <section className="relative min-h-[85dvh] sm:min-h-[92dvh] bg-[#FAF8F3] pt-24 pb-14 sm:pt-28 lg:pt-32 lg:pb-28 overflow-hidden">
         <div className="site-container">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="grid gap-10 lg:gap-12 lg:grid-cols-12 lg:items-center">
             {/* Left Column: Heading, Subtitle, CTAs, Trust points */}
             <div className="lg:col-span-7">
               {/* Pill label */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(185,139,60,0.30)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#B98B3C] shadow-sm mb-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(185,139,60,0.30)] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#B98B3C] shadow-sm mb-5 sm:mb-6">
                 <span>TCB-licensed · Thimphu, Bhutan</span>
               </div>
 
               {/* H1 with one italic gold word */}
-              <h1 className="font-display text-[42px] leading-[1.08] sm:text-[56px] lg:text-[68px] xl:text-[76px] font-light text-[#14201B] tracking-tight">
+              <h1 className="font-display text-[36px] leading-[1.08] sm:text-[56px] lg:text-[68px] xl:text-[76px] font-light text-[#14201B] tracking-tight">
                 Explore <em>Bhutan</em>, Nepal, Tibet &amp; India (NE) with Us
               </h1>
 
-              <p className="mt-6 text-lg sm:text-xl text-[#5B6660] leading-relaxed max-w-2xl font-light">
+              <p className="mt-4 sm:mt-6 text-base sm:text-xl text-[#5B6660] leading-relaxed max-w-2xl font-light">
                 Journeys That Stay With You — Curated Cultural Tours, Academic Field Studies, Corporate MICE Retreats, Romantic Honeymoons &amp; Trans-Himalayan Expeditions.
               </p>
 
@@ -139,7 +139,7 @@ function Home() {
                 </div>
 
                 {/* Overlapping smaller photo */}
-                <div className="absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 w-44 sm:w-56 aspect-[4/5] overflow-hidden rounded-[20px] border-4 border-white shadow-2xl bg-white hidden xs:block">
+                <div className="absolute -bottom-6 -left-6 sm:-bottom-8 sm:-left-8 w-44 sm:w-56 aspect-[4/5] overflow-hidden rounded-[20px] border-4 border-white shadow-2xl bg-white hidden sm:block">
                   <img
                     src={tigersNest}
                     alt="Tiger's Nest monastery"
@@ -184,18 +184,18 @@ function Home() {
                 }}
                 className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_auto]"
               >
-                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-3 border border-[rgba(20,32,27,0.06)]">
+                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-2.5 border border-[rgba(20,32,27,0.06)]">
                   <Search className="h-4 w-4 shrink-0 text-[#B98B3C]" />
                   <input
                     value={q}
                     onChange={(e) => setQ(e.target.value)}
                     placeholder="Destination or experience"
                     aria-label="Destination or experience"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none placeholder:text-[#5B6660]"
+                    className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[#14201B] outline-none placeholder:text-[#5B6660]"
                   />
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-3 border border-[rgba(20,32,27,0.06)]">
+                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-2.5 border border-[rgba(20,32,27,0.06)]">
                   <Calendar className="h-4 w-4 shrink-0 text-[#B98B3C]" />
                   <input
                     type="date"
@@ -203,17 +203,17 @@ function Home() {
                     min={new Date().toISOString().slice(0, 10)}
                     onChange={(e) => setDates(e.target.value)}
                     aria-label="Travel date"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[#14201B] outline-none"
                   />
                 </div>
 
-                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-3 border border-[rgba(20,32,27,0.06)]">
+                <div className="flex items-center gap-3 rounded-xl bg-[#FAF8F3] px-3.5 py-2.5 border border-[rgba(20,32,27,0.06)]">
                   <Users className="h-4 w-4 shrink-0 text-[#B98B3C]" />
                   <select
                     value={guests}
                     onChange={(e) => setGuests(e.target.value)}
                     aria-label="Guests"
-                    className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none"
+                    className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[#14201B] outline-none"
                   >
                     <option value="">Guests</option>
                     {["1", "2", "3", "4", "5", "6", "8", "10", "15+"].map((g) => (
@@ -315,22 +315,22 @@ function Home() {
           </div>
 
           {/* Stats strip (4 columns, big numerals, thin dividers) */}
-          <div className="mb-14 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(20,32,27,0.10)] border-y border-[rgba(20,32,27,0.10)] py-8">
-            <div className="px-6 py-4 text-center sm:text-left">
-              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">28</div>
-              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Curated packages</div>
+          <div className="mb-12 sm:mb-14 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-[rgba(20,32,27,0.10)] border-y border-[rgba(20,32,27,0.10)] py-6 sm:py-8">
+            <div className="px-3 sm:px-6 py-2 sm:py-4 text-center sm:text-left">
+              <div className="font-display text-3xl sm:text-5xl font-light text-[#14201B]">28</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Curated packages</div>
             </div>
-            <div className="px-6 py-4 text-center sm:text-left">
-              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">15</div>
-              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Travel styles</div>
+            <div className="px-3 sm:px-6 py-2 sm:py-4 text-center sm:text-left">
+              <div className="font-display text-3xl sm:text-5xl font-light text-[#14201B]">15</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Travel styles</div>
             </div>
-            <div className="px-6 py-4 text-center sm:text-left">
-              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">8</div>
-              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Valleys &amp; regions</div>
+            <div className="px-3 sm:px-6 py-2 sm:py-4 text-center sm:text-left">
+              <div className="font-display text-3xl sm:text-5xl font-light text-[#14201B]">8</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Valleys &amp; regions</div>
             </div>
-            <div className="px-6 py-4 text-center sm:text-left">
-              <div className="font-display text-4xl sm:text-5xl font-light text-[#14201B]">24/7</div>
-              <div className="mt-1.5 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Trip support</div>
+            <div className="px-3 sm:px-6 py-2 sm:py-4 text-center sm:text-left">
+              <div className="font-display text-3xl sm:text-5xl font-light text-[#14201B]">24/7</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Trip support</div>
             </div>
           </div>
 

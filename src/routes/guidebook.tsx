@@ -191,7 +191,7 @@ function GuidebookPage() {
   });
 
   return (
-    <article className="min-h-screen bg-background py-16 px-4 sm:px-6">
+    <article className="min-h-screen bg-background pt-24 pb-16 sm:pt-28 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-gold hover:underline mb-8">
           <BookOpen className="w-4 h-4" /> Return to Home
@@ -214,18 +214,18 @@ function GuidebookPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search chapters, Dzongs, festivals, GNH, Tiger's Nest, UPI..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-card text-foreground text-sm focus:outline-none focus:border-gold"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-card text-foreground text-base sm:text-sm focus:outline-none focus:border-gold"
               />
             </div>
           </div>
 
           {/* Category Chips */}
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1 rounded-full text-xs transition ${
+                className={`shrink-0 px-3.5 py-2 rounded-full text-xs transition min-h-[38px] ${
                   selectedCategory === cat
                     ? "bg-gold text-slate-950 font-bold shadow"
                     : "bg-muted text-muted-foreground hover:text-foreground"

@@ -14,7 +14,7 @@ export const Route = createFileRoute("/cancellation")({
 
 function CancellationPolicyPage() {
   return (
-    <article className="min-h-screen bg-background py-16 px-4 sm:px-6">
+    <article className="min-h-screen bg-background pt-24 pb-16 sm:pt-28 px-4 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-gold hover:underline mb-8">
           <ArrowLeft className="w-4 h-4" /> Return to Home

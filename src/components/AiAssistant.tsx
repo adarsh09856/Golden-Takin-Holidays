@@ -98,7 +98,7 @@ export function AiAssistant() {
       {/* Clean White Chat Drawer */}
       {open && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/20 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="flex h-full w-full max-w-md flex-col bg-white shadow-2xl border-l border-[rgba(20,32,27,0.10)] animate-in slide-in-from-right duration-300">
+          <div className="flex h-[100dvh] w-full max-w-full sm:max-w-md flex-col bg-white shadow-2xl border-l border-[rgba(20,32,27,0.10)] animate-in slide-in-from-right duration-300">
             {/* Header */}
             <div className="border-b border-[rgba(20,32,27,0.08)] p-6">
               <div className="flex items-center justify-between">
@@ -167,7 +167,7 @@ export function AiAssistant() {
             </div>
 
             {/* Input & WhatsApp Talk to a human */}
-            <div className="border-t border-[rgba(20,32,27,0.08)] p-6 space-y-3">
+            <div className="border-t border-[rgba(20,32,27,0.08)] p-4 sm:p-6 pb-[max(1rem,env(safe-area-inset-bottom,0px))] space-y-3">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -179,7 +179,7 @@ export function AiAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask about packages, dates, routes…"
-                  className="min-w-0 flex-1 bg-transparent text-sm text-[#14201B] outline-none placeholder:text-[#5B6660]"
+                  className="min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[#14201B] outline-none placeholder:text-[#5B6660]"
                 />
                 <button
                   type="submit"

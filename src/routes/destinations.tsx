@@ -80,14 +80,14 @@ function DestinationsPage() {
                         ))}
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-2">
-                      <Link to="/tours" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-gold px-4 py-3 text-sm font-semibold text-primary-foreground shadow-gold transition hover:shadow-deep">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <Link to="/tours" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-gold px-4 py-3 text-sm font-semibold text-primary-foreground shadow-gold transition hover:shadow-deep">
                         Explore tours <ArrowRight className="h-4 w-4" />
                       </Link>
                       <button
                         type="button"
                         onClick={() => setPreview({ name: d.name, image: d.image, slug: d.slug })}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold text-cypress transition hover:border-saffron hover:text-saffron"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-3 text-sm font-semibold text-cypress transition hover:border-saffron hover:text-saffron"
                       >
                         <Compass className="h-4 w-4" /> 360° preview
                       </button>
@@ -101,21 +101,21 @@ function DestinationsPage() {
       </div>
 
       {preview && (
-        <div className="fixed inset-0 z-[90] grid place-items-center bg-ink/85 p-4 backdrop-blur" onClick={() => setPreview(null)}>
-          <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-card shadow-deep" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[90] grid place-items-center bg-ink/85 p-3 sm:p-4 backdrop-blur" onClick={() => setPreview(null)}>
+          <div className="relative w-full max-w-5xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-card shadow-deep" onClick={(e) => e.stopPropagation()}>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-4">
               <div className="min-w-0">
                 <div className="eyebrow text-saffron">Immersive preview</div>
-                <div className="mt-1 font-display text-2xl">{preview.name} · 360°</div>
+                <div className="mt-1 font-display text-xl sm:text-2xl truncate">{preview.name} · 360°</div>
               </div>
-              <button onClick={() => setPreview(null)} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-lg border border-border hover:bg-muted"><X className="h-4 w-4" /></button>
+              <button onClick={() => setPreview(null)} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-lg border border-border hover:bg-muted"><X className="h-4 w-4" /></button>
             </div>
-            <div className="p-4">
+            <div className="p-3 sm:p-4">
               <PanoramaViewer panoramas={[{ title: `${preview.name} valley`, image: preview.image, note: "Drag to rotate · scroll to zoom" }]} />
             </div>
-            <div className="grid grid-cols-2 gap-2 border-t border-border p-4">
-              <Link to="/tours" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-gold px-4 py-3 text-sm font-semibold text-primary-foreground">See {preview.name} tours <ArrowRight className="h-4 w-4" /></Link>
-              <button onClick={() => setPreview(null)} className="rounded-xl border border-border px-4 py-3 text-sm font-semibold hover:bg-muted">Close</button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 border-t border-border p-4">
+              <Link to="/tours" className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-gradient-gold px-4 py-3 text-sm font-semibold text-primary-foreground">See {preview.name} tours <ArrowRight className="h-4 w-4" /></Link>
+              <button onClick={() => setPreview(null)} className="min-h-[44px] rounded-xl border border-border px-4 py-3 text-sm font-semibold hover:bg-muted">Close</button>
             </div>
           </div>
         </div>

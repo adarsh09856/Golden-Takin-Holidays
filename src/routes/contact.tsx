@@ -170,7 +170,7 @@ function ContactPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-sm outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                   />
                 </div>
                 <div>
@@ -181,7 +181,7 @@ function ContactPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-sm outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                   />
                 </div>
               </div>
@@ -194,7 +194,7 @@ function ContactPage() {
                     required
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-sm outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                   />
                 </div>
                 <div>
@@ -202,7 +202,7 @@ function ContactPage() {
                   <select
                     value={formData.country}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-sm outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-border bg-input px-4 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                   >
                     <option value="United Kingdom">United Kingdom (UK)</option>
                     <option value="Australia">Australia (AUS)</option>
@@ -221,7 +221,7 @@ function ContactPage() {
                   <select
                     value={formData.destinations}
                     onChange={(e) => setFormData({ ...formData, destinations: e.target.value })}
-                    className="w-full rounded-xl border border-border bg-input px-3.5 py-3 text-sm outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-border bg-input px-3.5 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                   >
                     <option value="Bhutan">Bhutan Only</option>
                     <option value="Nepal & Bhutan">Nepal & Bhutan Explorer</option>
@@ -239,7 +239,7 @@ function ContactPage() {
                     max={50}
                     value={formData.travelers}
                     onChange={(e) => setFormData({ ...formData, travelers: Number(e.target.value) })}
-                    className="w-full rounded-xl border border-border bg-input px-3.5 py-3 text-sm outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-border bg-input px-3.5 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                   />
                 </div>
 
@@ -249,7 +249,7 @@ function ContactPage() {
                     placeholder="e.g. WSUKSU26"
                     value={formData.promoCode}
                     onChange={(e) => setFormData({ ...formData, promoCode: e.target.value })}
-                    className="w-full rounded-xl border border-gold/40 bg-gold/5 px-3.5 py-3 text-sm font-mono uppercase outline-none transition focus:border-gold"
+                    className="w-full rounded-xl border border-gold/40 bg-gold/5 px-3.5 py-3 text-base sm:text-sm font-mono uppercase outline-none transition focus:border-gold"
                   />
                 </div>
               </div>
@@ -261,7 +261,7 @@ function ContactPage() {
                   placeholder="Tell us about your travel dates, preferred hotel style (2-Star, 3-Star, Luxury Resort), Tiger's Nest hike preferences, or special dietary requirements..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full resize-none rounded-xl border border-border bg-input px-4 py-3 text-sm outline-none transition focus:border-gold"
+                  className="w-full resize-none rounded-xl border border-border bg-input px-4 py-3 text-base sm:text-sm outline-none transition focus:border-gold"
                 />
               </div>
 

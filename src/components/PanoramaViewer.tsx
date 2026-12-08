@@ -50,7 +50,7 @@ export function PanoramaViewer({ panoramas }: { panoramas: Panorama[] }) {
       {/* Panorama View Area */}
       <div
         ref={viewerRef}
-        className="relative h-[480px] sm:h-[580px] cursor-grab touch-pan-y overflow-hidden bg-[#FAF8F3] active:cursor-grabbing"
+        className="relative h-[320px] sm:h-[520px] cursor-grab touch-pan-y overflow-hidden bg-[#FAF8F3] active:cursor-grabbing"
         onMouseDown={(e) => {
           setAuto(false);
           startX.current = e.clientX;
@@ -97,13 +97,13 @@ export function PanoramaViewer({ panoramas }: { panoramas: Panorama[] }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/60 to-transparent" />
 
         {/* Top Floating Badges & Frosted Controls */}
-        <div className="absolute left-6 top-6">
-          <span className="rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#14201B] shadow-sm backdrop-blur">
+        <div className="absolute left-3 top-3 sm:left-6 sm:top-6">
+          <span className="rounded-full bg-white/90 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold text-[#14201B] shadow-sm backdrop-blur">
             Panorama {active + 1} / {panoramas.length}
           </span>
         </div>
 
-        <div className="absolute right-6 top-6 flex items-center gap-2">
+        <div className="absolute right-3 top-3 sm:right-6 sm:top-6 flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setAuto((v) => !v)}
@@ -134,7 +134,7 @@ export function PanoramaViewer({ panoramas }: { panoramas: Panorama[] }) {
         <button
           type="button"
           onClick={() => move(-1)}
-          className="absolute left-6 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+          className="absolute left-2.5 sm:left-6 top-1/2 grid h-10 w-10 sm:h-12 sm:w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
           aria-label="Previous panorama"
         >
           <ChevronLeft className="h-5 w-5" />
@@ -142,19 +142,19 @@ export function PanoramaViewer({ panoramas }: { panoramas: Panorama[] }) {
         <button
           type="button"
           onClick={() => move(1)}
-          className="absolute right-6 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
+          className="absolute right-2.5 sm:right-6 top-1/2 grid h-10 w-10 sm:h-12 sm:w-12 -translate-y-1/2 place-items-center rounded-full bg-white/90 text-[#14201B] shadow-sm backdrop-blur transition hover:text-[#B98B3C]"
           aria-label="Next panorama"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
 
         {/* Caption bar */}
-        <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
-          <div className="max-w-2xl rounded-2xl bg-black/35 p-5 backdrop-blur-md border border-white/10">
-            <h3 className="font-display text-2xl font-light text-white">
+        <div className="absolute inset-x-0 bottom-0 p-3 sm:p-8 text-white">
+          <div className="max-w-2xl rounded-xl sm:rounded-2xl bg-black/40 p-3.5 sm:p-5 backdrop-blur-md border border-white/10">
+            <h3 className="font-display text-lg sm:text-2xl font-light text-white">
               {pano.title}
             </h3>
-            <p className="mt-1 text-sm text-white/90 font-light leading-relaxed">
+            <p className="mt-1 text-xs sm:text-sm text-white/90 font-light leading-relaxed line-clamp-2 sm:line-clamp-none">
               {pano.note}
             </p>
           </div>

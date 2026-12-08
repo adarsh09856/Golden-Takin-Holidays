@@ -35,7 +35,7 @@ function ExperiencesPage() {
               </div>
               <div className="flex min-w-0 flex-col justify-center p-6 sm:p-10">
                 <div className="mb-4 text-[10px] uppercase tracking-[0.35em] text-cypress">Experience {String(i + 1).padStart(2, "0")}</div>
-                <h2 className="font-display text-5xl leading-none">{e.title}</h2>
+                <h2 className="font-display text-3xl sm:text-5xl leading-tight sm:leading-none">{e.title}</h2>
                 <p className="mb-8 mt-6 text-base leading-relaxed text-muted-foreground sm:text-lg">{e.desc} A guided immersion that few travelers ever see, delivered with the reverence it deserves.</p>
                 <Link to="/tours" className="inline-flex w-fit items-center gap-2 rounded-md bg-secondary px-5 py-3 text-sm font-semibold text-secondary-foreground transition hover:shadow-gold">
                   Add to my journey <ArrowRight className="w-4 h-4" />

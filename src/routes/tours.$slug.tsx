@@ -51,15 +51,15 @@ function TourDetail() {
 
   return (
     <article>
-      <div className="relative min-h-[620px] overflow-hidden bg-ink text-hero-foreground">
+      <div className="relative min-h-[460px] sm:min-h-[620px] overflow-hidden bg-ink text-hero-foreground">
         <img src={tour.image} alt={tour.title} className="absolute inset-0 w-full h-full object-cover scale-105 animate-float-slow" style={{ animationDuration: "30s" }} />
         <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
         <div className="absolute inset-0 mandala-bg opacity-20" />
-        <div className="relative mx-auto grid min-h-[620px] max-w-[1500px] items-end gap-10 px-4 pb-14 pt-32 sm:px-6 sm:pb-20 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="relative mx-auto grid min-h-[460px] sm:min-h-[620px] max-w-[1500px] items-end gap-8 sm:gap-10 px-4 pb-10 pt-24 sm:px-6 sm:pb-20 sm:pt-32 lg:grid-cols-[minmax(0,1fr)_340px]">
           <div className="min-w-0">
-            <Link to="/tours" className="mb-6 flex w-fit items-center gap-2 rounded-md border border-hero-foreground/15 bg-hero-foreground/10 px-3 py-2 text-sm text-gold backdrop-blur transition hover:bg-hero-foreground/15"><ArrowLeft className="w-4 h-4" /> All tours</Link>
-            <div className="mb-4 text-xs uppercase tracking-[0.35em] text-gold">{tour.category}</div>
-            <h1 className="max-w-4xl font-display text-5xl leading-none sm:text-6xl md:text-7xl">{tour.title}</h1>
+            <Link to="/tours" className="mb-5 sm:mb-6 flex w-fit items-center gap-2 rounded-md border border-hero-foreground/15 bg-hero-foreground/10 px-3 py-2 text-sm text-gold backdrop-blur transition hover:bg-hero-foreground/15"><ArrowLeft className="w-4 h-4" /> All tours</Link>
+            <div className="mb-3 sm:mb-4 text-xs uppercase tracking-[0.28em] sm:tracking-[0.35em] text-gold">{tour.category}</div>
+            <h1 className="max-w-4xl font-display text-3xl leading-[1.08] sm:text-6xl md:text-7xl">{tour.title}</h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-hero-foreground/75">{tour.desc}</p>
             <div className="mt-8 flex flex-wrap gap-3 text-sm">
               <span className="flex items-center gap-2 rounded-md bg-hero-foreground/10 px-3 py-2"><Clock className="w-4 h-4 text-gold" />{tour.duration}</span>
@@ -125,7 +125,7 @@ function TourDetail() {
 
           <Reveal>
             <div className="mb-16 overflow-hidden rounded-xl border border-border bg-card shadow-card">
-              <div className="relative h-[380px] bg-ink sm:h-[520px]">
+              <div className="relative h-[280px] bg-ink sm:h-[520px]">
                 <img src={gallery[photo]} alt={`${tour.title} gallery ${photo + 1}`} className="h-full w-full object-contain" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/55 to-transparent" />
                 <button onClick={() => setPhoto((current) => (current + gallery.length - 1) % gallery.length)} className="absolute left-4 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-background/90"><ChevronLeft className="h-5 w-5" /></button>
@@ -138,7 +138,7 @@ function TourDetail() {
 
           <Reveal>
             <div className="text-[10px] uppercase tracking-[0.28em] text-cypress">Day-by-day</div>
-            <h2 className="mb-3 mt-2 font-display text-5xl leading-none">The journey</h2>
+            <h2 className="mb-3 mt-2 font-display text-3xl sm:text-5xl leading-none">The journey</h2>
             <p className="mb-10 max-w-3xl leading-relaxed text-muted-foreground">{tour.tagline ? tour.tagline + " — " : ""}a day-by-day plan operated by our licensed guides, with overnight stops, drive times and highlights confirmed before you travel.</p>
           </Reveal>
 

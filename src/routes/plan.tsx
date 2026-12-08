@@ -104,7 +104,7 @@ function PlanPage() {
             <div className="max-h-[440px] space-y-4 overflow-y-auto py-6 pr-1">
               {messages.map((m, i) => (
                 <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[86%] rounded-lg px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "bg-secondary text-secondary-foreground" : "bg-muted text-foreground"}`}>{m.text}</div>
+                  <div className={`max-w-[86%] rounded-xl px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "bg-[#1E3B33] text-white" : "bg-muted text-foreground"}`}>{m.text}</div>
                 </div>
               ))}
             </div>
