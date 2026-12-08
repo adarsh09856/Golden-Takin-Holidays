@@ -13,6 +13,7 @@ export const COMPANY_KNOWLEDGE = `# GOLDEN TAKIN HOLIDAYS — COMPANY KNOWLEDGE 
 - Verified Global Helplines:
   * Bhutan Head Office: +975-1797-0050 (Norzin Lam, Post Box 1024, Thimphu)
   * Official 24/7 WhatsApp: +91-8514889385
+  * India Support Desk: +91-9874717676
   * Australia Support Desk: +61-404-343-370
   * United Kingdom Support Desk: +44-7586203728
 - Official Promo Code: 'WSUKSU26' (10% discount for UK & international guests)

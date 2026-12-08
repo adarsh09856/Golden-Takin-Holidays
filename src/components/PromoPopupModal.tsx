@@ -143,12 +143,12 @@ export function PromoPopupModal({ isOpen: controlledIsOpen, onClose }: PromoPopu
             </div>
 
             {/* Direct Contact & WhatsApp Click-to-Action Grid */}
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 text-xs">
+            <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-3 text-xs">
               <a
                 href="https://wa.me/918514889385?text=Hi%20Golden%20Takin%20Holidays%2C%20I%20am%20interested%20in%20planning%20a%20tour."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition shadow-sm"
+                className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition shadow-sm"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>WhatsApp Desk</span>
@@ -160,6 +160,14 @@ export function PromoPopupModal({ isOpen: controlledIsOpen, onClose }: PromoPopu
               >
                 <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
                 <span>Bhutan HQ</span>
+              </a>
+
+              <a
+                href="tel:+919874717676"
+                className="flex items-center justify-center gap-1.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition"
+              >
+                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
+                <span>India Desk</span>
               </a>
 
               <a

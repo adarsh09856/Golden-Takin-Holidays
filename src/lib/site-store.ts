@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     "Journeys That Stay With You — Curated Cultural Tours, Academic Field Studies, Corporate MICE Retreats, Romantic Honeymoons & Trans-Himalayan Expeditions.",
   announcement: "Special UK Offer: Use Code 'WSUKSU26' · 24/7 WhatsApp: +91-8514889385 · Bhutan DoT Licensed DMC",
   supportEmail: "support@goldentakinholidays.bt",
-  supportPhone: "+975-1797-0050 (Bhutan) · +91-8514889385 (WhatsApp) · +61-404-343-370 (AUS) · +44-7586203728 (UK)",
+  supportPhone: "+975-1797-0050 (Bhutan) · +91-8514889385 (WhatsApp) · +91-9874717676 (India) · +61-404-343-370 (AUS) · +44-7586203728 (UK)",
 };
 
 function read(): SiteSettings {

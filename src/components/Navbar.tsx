@@ -300,6 +300,16 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
                   </div>
 
                   <div className="flex items-start gap-2.5">
+                    <span className="text-base leading-none">🇮🇳</span>
+                    <div>
+                      <div className="font-semibold text-[#14201B]">India Desk</div>
+                      <a href="tel:+919874717676" className="text-[#5B6660] hover:text-[#B98B3C]">
+                        +91-9874717676
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2.5">
                     <span className="text-base leading-none">🇦🇺</span>
                     <div>
                       <div className="font-semibold text-[#14201B]">Australia Desk</div>
@@ -425,6 +435,10 @@ export function Navbar({ onOpenPromo }: { onOpenPromo?: () => void }) {
               <div className="flex items-center gap-2">
                 <span>💬 WhatsApp:</span>
                 <a href="https://wa.me/918514889385" className="font-medium text-emerald-700">+91-8514889385</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <span>🇮🇳 India:</span>
+                <a href="tel:+919874717676" className="font-medium text-[#14201B]">+91-9874717676</a>
               </div>
               <div className="flex items-center gap-2">
                 <span>🇦🇺 Australia:</span>

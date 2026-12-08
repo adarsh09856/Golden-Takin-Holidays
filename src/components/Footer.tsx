@@ -79,6 +79,14 @@ export function Footer({ onOpenPromo }: { onOpenPromo?: () => void }) {
               </li>
 
               <li>
+                <div className="text-xs uppercase tracking-wider text-[#FAF8F3]/60 font-medium">India Desk</div>
+                <a href="tel:+919874717676" className="flex items-center gap-2 text-white hover:text-[#B98B3C] transition mt-0.5">
+                  <span>🇮🇳</span>
+                  <span>+91-9874717676</span>
+                </a>
+              </li>
+
+              <li>
                 <div className="text-xs uppercase tracking-wider text-[#FAF8F3]/60 font-medium">Australia Support Desk</div>
                 <a href="tel:+61404343370" className="flex items-center gap-2 text-white hover:text-[#B98B3C] transition mt-0.5">
                   <span>🇦🇺</span>

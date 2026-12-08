@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Connect with Golden Takin Holidays. Official 24/7 WhatsApp: +91-8514889385, Bhutan HQ: +975-1797-0050, Australia: +61-404-343-370, UK: +44-7586203728. Email: info@goldentakinholidays.bt.",
+          "Connect with Golden Takin Holidays. Official 24/7 WhatsApp: +91-8514889385, Bhutan HQ: +975-1797-0050, India: +91-9874717676, Australia: +61-404-343-370, UK: +44-7586203728. Email: info@goldentakinholidays.bt.",
       },
       { property: "og:title", content: "Contact Golden Takin Holidays | Global Travel Desks" },
       {
@@ -78,13 +78,13 @@ function ContactPage() {
       <PageHero
         eyebrow="Global Inquiries & Booking Desks"
         title="Connect With Our Himalayan Specialists"
-        subtitle="Planning your journey to Bhutan, Nepal, Tibet, or India (NE). Reach our dedicated regional desks in Bhutan, the United Kingdom, Australia, or on WhatsApp."
+        subtitle="Planning your journey to Bhutan, Nepal, Tibet, or India (NE). Reach our dedicated regional desks in Bhutan, India, the United Kingdom, Australia, or on WhatsApp."
         image={thimphu}
       />
 
       <div className="mx-auto max-w-[1500px] px-4 py-12 sm:px-6">
         {/* Quick Regional Helpline Banner */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-10">
           <div className="p-4 rounded-xl border border-gold/30 bg-card shadow-card flex items-start gap-3">
             <span className="text-2xl">🇧🇹</span>
             <div>
@@ -109,6 +109,17 @@ function ContactPage() {
                 +91-8514889385
               </a>
               <div className="text-[11px] text-muted-foreground">Instant Replies</div>
+            </div>
+          </div>
+
+          <div className="p-4 rounded-xl border border-border bg-card shadow-card flex items-start gap-3">
+            <span className="text-2xl">🇮🇳</span>
+            <div>
+              <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground">India Desk</div>
+              <a href="tel:+919874717676" className="text-sm font-bold text-foreground hover:text-gold transition">
+                +91-9874717676
+              </a>
+              <div className="text-[11px] text-muted-foreground">India & NE Gateways</div>
             </div>
           </div>
 

@@ -28,6 +28,16 @@ export function TopContactBar({ onOpenPromo }: { onOpenPromo: () => void }) {
           </a>
 
           <a
+            href="tel:+919874717676"
+            className="hidden md:flex items-center gap-1.5 hover:text-gold transition whitespace-nowrap"
+            title="India Desk"
+          >
+            <span>🇮🇳</span>
+            <Phone className="w-3 h-3 text-gold" />
+            <span>+91-9874717676</span>
+          </a>
+
+          <a
             href="tel:+61404343370"
             className="hidden md:flex items-center gap-1.5 hover:text-gold transition whitespace-nowrap"
             title="Australia Desk"
