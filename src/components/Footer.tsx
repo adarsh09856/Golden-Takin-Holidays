@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, Phone, MapPin, MessageCircle, ShieldCheck, ExternalLink } from "lucide-react";
 import emblem from "@/assets/takin-emblem.png";
+import { SafeEmail } from "@/components/SafeEmail";
 
 export function Footer({ onOpenPromo }: { onOpenPromo?: () => void }) {
   return (
@@ -110,39 +111,27 @@ export function Footer({ onOpenPromo }: { onOpenPromo?: () => void }) {
             <ul className="space-y-3 text-[14px] text-[#FAF8F3]/85">
               <li>
                 <div className="text-xs text-[#FAF8F3]/60">Inquiries &amp; Planning</div>
-                <a href="mailto:info@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
-                  info@goldentakinholidays.bt
-                </a>
+                <SafeEmail email="info@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline" />
               </li>
               <li>
                 <div className="text-xs text-[#FAF8F3]/60">Operations &amp; Fleet</div>
-                <a href="mailto:office@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
-                  office@goldentakinholidays.bt
-                </a>
+                <SafeEmail email="office@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline" />
               </li>
               <li>
                 <div className="text-xs text-[#FAF8F3]/60">B2B Partners &amp; DMAs</div>
-                <a href="mailto:bdm@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
-                  bdm@goldentakinholidays.bt
-                </a>
+                <SafeEmail email="bdm@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline" />
               </li>
               <li>
                 <div className="text-xs text-[#FAF8F3]/60">24/7 Guest Assistance</div>
-                <a href="mailto:support@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
-                  support@goldentakinholidays.bt
-                </a>
+                <SafeEmail email="support@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline" />
               </li>
               <li>
                 <div className="text-xs text-[#FAF8F3]/60">General Manager</div>
-                <a href="mailto:gm@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
-                  gm@goldentakinholidays.bt
-                </a>
+                <SafeEmail email="gm@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline" />
               </li>
               <li>
                 <div className="text-xs text-[#FAF8F3]/60">Executive Leadership</div>
-                <a href="mailto:ceo@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline">
-                  ceo@goldentakinholidays.bt
-                </a>
+                <SafeEmail email="ceo@goldentakinholidays.bt" className="hover:text-[#B98B3C] underline" />
               </li>
             </ul>
           </div>

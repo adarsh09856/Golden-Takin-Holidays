@@ -50,42 +50,6 @@ export function useAllTours(): Tour[] {
     window.addEventListener(TOURS_EVENT, handleUpdate);
     window.addEventListener("storage", handleUpdate);
 
-    // Try to fetch latest from Supabase if table exists
-    (supabase as any)
-      .from("tours")
-      .select("*")
-      .then(({ data, error }: any) => {
-        if (!error && data && data.length > 0) {
-          // Sync with local store
-          const customToursRaw = localStorage.getItem(CUSTOM_TOURS_KEY);
-          const current: Record<string, Tour> = customToursRaw ? JSON.parse(customToursRaw) : {};
-          data.forEach((row: any) => {
-            if (row.slug) {
-              current[row.slug] = {
-                slug: row.slug,
-                title: row.title,
-                category: row.category,
-                duration: row.duration,
-                nights: row.nights || row.duration,
-                tagline: row.tagline || "",
-                location: row.location || "Bhutan",
-                price: row.price || 1200,
-                image: row.image || "/assets/tigers-nest.jpg",
-                desc: row.description || row.desc || "",
-                overview: row.overview || "",
-                highlights: Array.isArray(row.highlights) ? row.highlights : [],
-                includes: Array.isArray(row.includes) ? row.includes : [],
-                excludes: Array.isArray(row.excludes) ? row.excludes : [],
-                itinerary: Array.isArray(row.itinerary) ? row.itinerary : [],
-              };
-            }
-          });
-          localStorage.setItem(CUSTOM_TOURS_KEY, JSON.stringify(current));
-          setTours(getStoredTours());
-        }
-      })
-      ;
-
     return () => {
       window.removeEventListener(TOURS_EVENT, handleUpdate);
       window.removeEventListener("storage", handleUpdate);

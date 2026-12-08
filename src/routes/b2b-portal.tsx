@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { SafeEmail } from "@/components/SafeEmail";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import corporateImg from "@/assets/corporate.jpg";
@@ -181,12 +182,14 @@ function B2BPortalPage() {
                 </h2>
               </div>
               <div className="flex items-center gap-3">
-                <a
-                  href="mailto:bdm@goldentakinholidays.bt?subject=B2B%20Tariff%20Request"
+                <SafeEmail
+                  email="bdm@goldentakinholidays.bt"
+                  subject="B2B Tariff Request"
+                  label="Request Tariff Sheet"
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-gold text-primary-foreground text-xs font-bold shadow hover:shadow-gold transition"
                 >
-                  <Mail className="w-4 h-4" /> Request Tariff Sheet
-                </a>
+                  <Mail className="w-4 h-4" />
+                </SafeEmail>
                 <a
                   href="https://wa.me/918514889385?text=Hi%20BDM%20Team%2C%20I%20represent%20a%20travel%20agency%20and%20would%20like%20to%20partner%20with%20Golden%20Takin%20Holidays."
                   target="_blank"
@@ -226,12 +229,13 @@ function B2BPortalPage() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <a
-                    href="mailto:bdm@goldentakinholidays.bt"
+                  <SafeEmail
+                    email="bdm@goldentakinholidays.bt"
+                    label="Email BDM Desk"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold text-slate-950 font-bold text-xs"
                   >
-                    <Mail className="w-4 h-4" /> Email BDM Desk
-                  </a>
+                    <Mail className="w-4 h-4" />
+                  </SafeEmail>
                   <button
                     onClick={() => {
                       setSubmittedRef(null);
@@ -460,15 +464,22 @@ function B2BPortalPage() {
               <div className="space-y-3 text-xs">
                 <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">BDM Direct Email</div>
-                  <a href="mailto:bdm@goldentakinholidays.bt" className="font-bold text-foreground hover:text-gold flex items-center gap-1.5 mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-gold" /> bdm@goldentakinholidays.bt
-                  </a>
+                  <SafeEmail email="bdm@goldentakinholidays.bt" className="font-bold text-foreground hover:text-gold flex items-center gap-1.5 mt-0.5">
+                    <Mail className="w-3.5 h-3.5 text-gold" />
+                  </SafeEmail>
                 </div>
 
                 <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">24/7 B2B WhatsApp Hotline</div>
-                  <a href="https://wa.me/918514889385" target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 mt-0.5">
+                  <a href="https://wa.me/918514889385" target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5 mt-0.5">
                     <MessageCircle className="w-3.5 h-3.5" /> +91-8514889385
+                  </a>
+                </div>
+
+                <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">India Trade Desk</div>
+                  <a href="tel:+919874717676" className="font-bold text-foreground hover:text-gold flex items-center gap-1.5 mt-0.5">
+                    <Phone className="w-3.5 h-3.5 text-gold" /> +91-9874717676
                   </a>
                 </div>
 

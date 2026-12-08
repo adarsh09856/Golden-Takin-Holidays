@@ -37,6 +37,10 @@
   --color-gold: var(--gold);
   --color-gold-hover: var(--gold-hover);
   --color-ink: var(--ink);
+  --color-hero-foreground: #FAF8F3;
+  --color-cypress: #1E3B33;
+  --color-crimson: #A33A3A;
+  --color-saffron: #B98B3C;
 
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
@@ -81,6 +85,7 @@
   --radius: 16px;
   --shadow-hover: 0 16px 36px -12px rgba(20, 32, 27, 0.12);
   --shadow-card: 0 2px 10px rgba(20, 32, 27, 0.04);
+  --gradient-hero: linear-gradient(135deg, rgba(20, 32, 27, 0.72) 0%, rgba(30, 59, 51, 0.45) 100%);
 }
 
 @layer base {
@@ -247,6 +252,30 @@
 .img-zoom:hover,
 .group:hover .img-zoom {
   transform: scale(1.04);
+}
+
+/* Subpage compatibility utilities */
+.bg-gradient-gold {
+  background: linear-gradient(135deg, #1E3B33 0%, #274D42 100%);
+  color: #FFFFFF;
+}
+.text-gradient-gold {
+  color: #B98B3C;
+}
+.shadow-card {
+  box-shadow: 0 2px 10px rgba(20, 32, 27, 0.06);
+}
+.shadow-deep {
+  box-shadow: 0 18px 40px -12px rgba(20, 32, 27, 0.18);
+}
+.shadow-gold {
+  box-shadow: 0 8px 24px -6px rgba(185, 139, 60, 0.35);
+}
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

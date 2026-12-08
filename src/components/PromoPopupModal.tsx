@@ -148,42 +148,42 @@ export function PromoPopupModal({ isOpen: controlledIsOpen, onClose }: PromoPopu
                 href="https://wa.me/918514889385?text=Hi%20Golden%20Takin%20Holidays%2C%20I%20am%20interested%20in%20planning%20a%20tour."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition shadow-sm"
+                className="col-span-2 sm:col-span-1 flex flex-col items-center justify-center gap-0.5 p-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition shadow-sm text-center"
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>WhatsApp Desk</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold"><MessageCircle className="w-3.5 h-3.5 shrink-0" /> WhatsApp Desk</span>
+                <span className="text-[11px] font-mono opacity-90">+91-8514889385</span>
               </a>
 
               <a
                 href="tel:+97517970050"
-                className="flex items-center justify-center gap-1.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition"
+                className="flex flex-col items-center justify-center gap-0.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition text-center"
               >
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>Bhutan HQ</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold"><Phone className="w-3.5 h-3.5 text-gold shrink-0" /> Bhutan HQ</span>
+                <span className="text-[11px] font-mono text-muted-foreground">+975-1797-0050</span>
               </a>
 
               <a
                 href="tel:+919874717676"
-                className="flex items-center justify-center gap-1.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition"
+                className="flex flex-col items-center justify-center gap-0.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition text-center"
               >
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>India Desk</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold"><Phone className="w-3.5 h-3.5 text-gold shrink-0" /> India Desk</span>
+                <span className="text-[11px] font-mono text-muted-foreground">+91-9874717676</span>
               </a>
 
               <a
                 href="tel:+447586203728"
-                className="flex items-center justify-center gap-1.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition"
+                className="flex flex-col items-center justify-center gap-0.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition text-center"
               >
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>UK Desk</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold"><Phone className="w-3.5 h-3.5 text-gold shrink-0" /> UK Desk</span>
+                <span className="text-[11px] font-mono text-muted-foreground">+44-7586203728</span>
               </a>
 
               <a
                 href="tel:+61404343370"
-                className="flex items-center justify-center gap-1.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition"
+                className="flex flex-col items-center justify-center gap-0.5 p-2.5 rounded-lg border border-border bg-card hover:bg-muted font-medium transition text-center"
               >
-                <Phone className="w-3.5 h-3.5 text-gold shrink-0" />
-                <span>Australia Desk</span>
+                <span className="inline-flex items-center gap-1.5 font-semibold"><Phone className="w-3.5 h-3.5 text-gold shrink-0" /> Australia Desk</span>
+                <span className="text-[11px] font-mono text-muted-foreground">+61-404-343-370</span>
               </a>
             </div>
 

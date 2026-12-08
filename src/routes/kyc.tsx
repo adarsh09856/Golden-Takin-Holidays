@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { SafeEmail } from "@/components/SafeEmail";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import tigersNest from "@/assets/tigers-nest.jpg";
@@ -193,12 +194,13 @@ function KycPage() {
                 </p>
 
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <a
-                    href="mailto:office@goldentakinholidays.bt"
+                  <SafeEmail
+                    email="office@goldentakinholidays.bt"
+                    label="Email Operations Desk"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold text-slate-950 font-bold text-xs"
                   >
-                    <Mail className="w-4 h-4" /> Email Operations Desk
-                  </a>
+                    <Mail className="w-4 h-4" />
+                  </SafeEmail>
                   <button
                     onClick={() => {
                       setSubmittedRef(null);
@@ -516,9 +518,9 @@ function KycPage() {
               <div className="space-y-3 text-xs">
                 <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">24/7 Support Desk Email</div>
-                  <a href="mailto:support@goldentakinholidays.bt" className="font-bold text-foreground hover:text-gold flex items-center gap-1.5 mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-gold" /> support@goldentakinholidays.bt
-                  </a>
+                  <SafeEmail email="support@goldentakinholidays.bt" className="font-bold text-foreground hover:text-gold flex items-center gap-1.5 mt-0.5">
+                    <Mail className="w-3.5 h-3.5 text-gold" />
+                  </SafeEmail>
                 </div>
 
                 <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
@@ -529,8 +531,15 @@ function KycPage() {
                 </div>
 
                 <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
+                  <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">India Desk</div>
+                  <a href="tel:+919874717676" className="font-bold text-foreground hover:text-gold flex items-center gap-1.5 mt-0.5">
+                    <Phone className="w-3.5 h-3.5 text-gold" /> +91-9874717676
+                  </a>
+                </div>
+
+                <div className="p-3 rounded-xl bg-muted/60 border border-border/60">
                   <div className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold">Official WhatsApp Desk</div>
-                  <a href="https://wa.me/918514889385" target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 mt-0.5">
+                  <a href="https://wa.me/918514889385" target="_blank" rel="noopener noreferrer" className="font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5 mt-0.5">
                     <MessageCircle className="w-3.5 h-3.5" /> +91-8514889385
                   </a>
                 </div>

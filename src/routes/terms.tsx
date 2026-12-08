@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SafeEmail } from "@/components/SafeEmail";
 import { ArrowLeft, ShieldAlert, CheckCircle2, FileText, Ban, Compass, UserCheck } from "lucide-react";
 
 export const Route = createFileRoute("/terms")({
@@ -125,7 +126,7 @@ function TermsAndConditionsPage() {
         </div>
 
         <div className="mt-12 text-center text-xs text-muted-foreground">
-          For legal inquiries or corporate contracts, contact our legal counsel at <a href="mailto:office@goldentakinholidays.bt" className="text-gold font-bold hover:underline">office@goldentakinholidays.bt</a>.
+          For legal inquiries or corporate contracts, contact our legal counsel at <SafeEmail email="office@goldentakinholidays.bt" className="text-gold font-bold hover:underline" />.
         </div>
       </div>
     </article>

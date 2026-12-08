@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, AlertTriangle, ShieldCheck, CheckCircle2, Clock, Phone, Mail } from "lucide-react";
+import { SafeEmail } from "@/components/SafeEmail";
 
 export const Route = createFileRoute("/cancellation")({
   head: () => ({
@@ -150,17 +151,23 @@ function CancellationPolicyPage() {
               <p className="text-xs text-muted-foreground mt-1">Please submit your request in writing with your booking confirmation reference number.</p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
-                href="mailto:support@goldentakinholidays.bt"
+              <SafeEmail
+                email="support@goldentakinholidays.bt"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gold text-slate-950 font-bold text-xs shadow hover:bg-gold/90 transition"
               >
-                <Mail className="w-3.5 h-3.5" /> support@goldentakinholidays.bt
-              </a>
+                <Mail className="w-3.5 h-3.5" />
+              </SafeEmail>
               <a
                 href="tel:+97517970050"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card text-foreground font-medium text-xs hover:border-gold transition"
               >
                 <Phone className="w-3.5 h-3.5 text-gold" /> +975-1797-0050
+              </a>
+              <a
+                href="tel:+919874717676"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-card text-foreground font-medium text-xs hover:border-gold transition"
+              >
+                <Phone className="w-3.5 h-3.5 text-gold" /> India: +91-9874717676
               </a>
             </div>
           </div>

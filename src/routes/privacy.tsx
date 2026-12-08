@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SafeEmail } from "@/components/SafeEmail";
 import { ArrowLeft, Lock, ShieldCheck, Database, Eye, RefreshCw, Mail } from "lucide-react";
 
 export const Route = createFileRoute("/privacy")({
@@ -74,7 +75,7 @@ function PrivacyPolicyPage() {
               4. Traveler Data Rights & Access Requests
             </h2>
             <p className="text-xs">
-              Guests retain the right to inspect, correct, or request the deletion of their personal records once statutory visa compliance requirements have concluded. Inquiries regarding data privacy may be directed to our Data Protection Officer at <a href="mailto:support@goldentakinholidays.bt" className="text-gold font-bold hover:underline">support@goldentakinholidays.bt</a>.
+              Guests retain the right to inspect, correct, or request the deletion of their personal records once statutory visa compliance requirements have concluded. Inquiries regarding data privacy may be directed to our Data Protection Officer at <SafeEmail email="support@goldentakinholidays.bt" className="text-gold font-bold hover:underline" />.
             </p>
           </section>
         </div>

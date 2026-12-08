@@ -24,10 +24,10 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-8xl font-display text-gradient-gold">404</h1>
+        <h1 className="text-8xl font-display text-[#B98B3C]">404</h1>
         <h2 className="mt-4 text-xl font-display">The path is lost in the mist</h2>
         <p className="mt-2 text-sm text-muted-foreground">Even the prayer flags can't find this page.</p>
-        <Link to="/" className="mt-6 inline-flex px-6 py-3 rounded-full bg-gradient-gold text-primary-foreground text-sm font-semibold">
+        <Link to="/" className="btn-pill-primary mt-6">
           Return to Golden Takin Home
         </Link>
       </div>
@@ -49,11 +49,11 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
               router.invalidate();
               reset();
             }}
-            className="px-5 py-2.5 rounded-full bg-gradient-gold text-primary-foreground text-sm font-semibold"
+            className="btn-pill-primary"
           >
             Try again
           </button>
-          <a href="/" className="px-5 py-2.5 rounded-full border border-gold text-gold text-sm font-semibold">
+          <a href="/" className="btn-pill-secondary">
             Home
           </a>
         </div>
@@ -89,6 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

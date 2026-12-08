@@ -6,6 +6,7 @@ import { useState } from "react";
 import thimphu from "@/assets/thimphu.jpg";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { SafeEmail } from "@/components/SafeEmail";
 
 export const Route = createFileRoute("/contact")({
   component: ContactPage,
@@ -294,44 +295,32 @@ function ContactPage() {
                 <div className="space-y-2.5 text-xs">
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/60">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold">1. Inquiries & Planning</div>
-                    <a href="mailto:info@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline">
-                      info@goldentakinholidays.bt
-                    </a>
+                    <SafeEmail email="info@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline" />
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/60">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold">2. Head Office & Fleet Operations</div>
-                    <a href="mailto:office@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline">
-                      office@goldentakinholidays.bt
-                    </a>
+                    <SafeEmail email="office@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline" />
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/60">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold">3. B2B Travel Trade & DMA Partners</div>
-                    <a href="mailto:bdm@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline">
-                      bdm@goldentakinholidays.bt
-                    </a>
+                    <SafeEmail email="bdm@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline" />
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/60">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold">4. 24/7 Guest Assistance Desk</div>
-                    <a href="mailto:support@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline">
-                      support@goldentakinholidays.bt
-                    </a>
+                    <SafeEmail email="support@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline" />
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/60">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold">5. General Manager</div>
-                    <a href="mailto:gm@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline">
-                      gm@goldentakinholidays.bt
-                    </a>
+                    <SafeEmail email="gm@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline" />
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-muted/50 border border-border/60">
                     <div className="text-[10px] text-muted-foreground uppercase font-bold">6. Executive Director / CEO</div>
-                    <a href="mailto:ceo@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline">
-                      ceo@goldentakinholidays.bt
-                    </a>
+                    <SafeEmail email="ceo@goldentakinholidays.bt" className="text-sm font-semibold text-gold hover:underline" />
                   </div>
                 </div>
               </div>
