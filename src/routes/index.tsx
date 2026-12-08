@@ -6,6 +6,7 @@ import tigersNest from "@/assets/tigers-nest.jpg";
 import festival from "@/assets/festival.jpg";
 import culture from "@/assets/culture.jpg";
 import { categories, destinations, experiences, tours } from "@/lib/data";
+import { useAllTours } from "@/lib/tours-store";
 import { Reveal } from "@/components/Reveal";
 import { SectionTitle } from "@/components/SectionTitle";
 import { TourCard } from "@/components/TourCard";
@@ -51,6 +52,7 @@ const process = [
 
 function Home() {
   const settings = useSiteSettings();
+  const allTours = useAllTours();
   const navigate = useNavigate();
   const [activeCat, setActiveCat] = useState(0);
   const [activeDestCountry, setActiveDestCountry] = useState("All");
@@ -317,7 +319,7 @@ function Home() {
           {/* Stats strip (4 columns, big numerals, thin dividers) */}
           <div className="mb-12 sm:mb-14 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-[rgba(20,32,27,0.10)] border-y border-[rgba(20,32,27,0.10)] py-6 sm:py-8">
             <div className="px-3 sm:px-6 py-2 sm:py-4 text-center sm:text-left">
-              <div className="font-display text-3xl sm:text-5xl font-light text-[#14201B]">28</div>
+              <div className="font-display text-3xl sm:text-5xl font-light text-[#14201B]">{allTours.length}</div>
               <div className="mt-1 text-xs uppercase tracking-wider text-[#5B6660] font-medium">Curated packages</div>
             </div>
             <div className="px-3 sm:px-6 py-2 sm:py-4 text-center sm:text-left">
@@ -354,7 +356,7 @@ function Home() {
 
           {/* 3-column Grid (Desktop) / 1 mobile */}
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {tours
+            {allTours
               .filter((t) => activeCat === 0 || t.category === categories[activeCat])
               .slice(0, 6)
               .map((t, i) => (

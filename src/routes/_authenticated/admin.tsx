@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BarChart3, Building2, Camera, Edit3, Eye, ImagePlus, LayoutDashboard, LogOut, Mail, MapPin, Plus, Search, Settings, Sparkles, Tag, Trash2, Users, CheckSquare } from "lucide-react";
 import { toast } from "sonner";
 import { destinations as destinationData, experiences as experienceData, tours as tourData } from "@/lib/data";
+import tigersNestImg from "@/assets/tigers-nest.jpg";
 import { addPanorama, getAllPanoramas, removePanorama, type GalleryPanorama } from "@/lib/gallery-store";
 import { formatPrice, formatPriceFromBTN } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
@@ -145,7 +146,7 @@ function OperationsPage() {
       nights: `${duration} / ${Math.max(1, Number(duration.replace(/\D/g, "")) - 1)} Nights`,
       location,
       price,
-      image: editingTour?.image || "/assets/tigers-nest.jpg",
+      image: editingTour?.image || tigersNestImg,
       desc: desc || editingTour?.desc || `${title} in the Kingdom of Bhutan.`,
       highlights: editingTour?.highlights || ["Licensed Guide", "Full AP Plan", "All Permits"],
       itinerary: editingTour?.itinerary || [

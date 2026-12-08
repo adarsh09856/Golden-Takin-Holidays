@@ -1,41 +1,58 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
 import { useCurrency } from "@/lib/currency";
+import { brochures } from "@/lib/brochures";
 import type { Tour } from "@/lib/data";
 
 export function TourCard({ tour, idx = 0 }: { tour: Tour; idx?: number }) {
   const { formatPrice } = useCurrency();
-  // Strictly enforce requirement #5: Never use brochure PDFs/posters as card images.
-  // Use bright daylight photo (tour.image). If missing, use a tinted placeholder with place name.
-  const photo = tour.image;
+  const brochurePoster = brochures[tour.slug];
+  const cardImage = brochurePoster ?? tour.image;
 
   return (
     <div className="premium-card group flex flex-col overflow-hidden">
-      {/* 4:5 Top Photo Container */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#FAF8F3]">
-        {photo ? (
-          <img
-            src={photo}
-            alt={tour.title}
-            loading="lazy"
-            className="h-full w-full object-cover img-zoom"
-          />
+      {/* 3:4 Official Package Brochure Poster Container */}
+      <Link
+        to="/tours/$slug"
+        params={{ slug: tour.slug }}
+        className="relative aspect-[3/4] overflow-hidden bg-[#FAF8F3] block"
+      >
+        {cardImage ? (
+          <>
+            {brochurePoster && (
+              <img
+                src={cardImage}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+              />
+            )}
+            <img
+              src={cardImage}
+              alt={brochurePoster ? `${tour.title} brochure poster` : tour.title}
+              loading="lazy"
+              className={`relative h-full w-full img-zoom ${
+                brochurePoster ? "object-contain" : "object-cover"
+              }`}
+            />
+          </>
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-[#F2EEE6] text-[#B98B3C] font-display text-xl">
             {tour.location || tour.title}
           </div>
         )}
 
-        {/* Duration badge on the photo (top right) */}
+        {/* Duration badge on the poster (top right) */}
         <div className="absolute top-3.5 right-3.5 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#14201B] shadow-sm backdrop-blur">
           {tour.duration}
         </div>
 
-        {/* Category tag on the photo (top left) */}
+        {/* Category tag on the poster (top left) */}
         <div className="absolute top-3.5 left-3.5 rounded-full bg-[#1E3B33]/90 px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase backdrop-blur">
           {tour.category}
         </div>
-      </div>
+      </Link>
 
       {/* Card Content */}
       <div className="flex flex-1 flex-col p-4 sm:p-6">
